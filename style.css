@@ -1,4 +1,6 @@
-/* ======= DROPDOWN SUBMENU ======= */
+/* =========================================
+   DROPDOWN SUBMENU
+========================================= */
 .dropdown-submenu {
   position: relative;
 }
@@ -12,30 +14,36 @@
   position: absolute;
 }
 
-/* Tambahan agar bisa terbuka di layar kecil setelah diklik (bekerja sama dengan JS) */
+/* Agar bekerja di mobile setelah diklik */
 .dropdown-submenu > .dropdown-menu.show {
   display: block;
 }
 
-/* Tetap bisa hover di layar besar */
+/* Hover di desktop */
 @media (min-width: 992px) {
   .dropdown-submenu:hover > .dropdown-menu {
     display: block;
   }
 }
 
-/* ======= UMUM ======= */
+/* =========================================
+   UMUM
+========================================= */
 body {
   font-family: 'Segoe UI', sans-serif;
 }
+
 h1 {
   font-weight: bold;
 }
+
 .btn {
   transition: all 0.3s ease-in-out;
 }
 
-/* ======= BANNER ======= */
+/* =========================================
+   BANNER UTAMA
+========================================= */
 .banner {
   background-image: url('update_herosesion.jpg');
   background-size: cover;
@@ -46,19 +54,23 @@ h1 {
   position: relative;
   text-align: center;
   padding: 60px 20px;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+
   color: white;
 }
+
 .banner h1,
 .banner p,
 .banner a {
-  z-index: 2;
   position: relative;
+  z-index: 2;
   text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
 }
+
 .banner::before {
   content: "";
   position: absolute;
@@ -68,20 +80,26 @@ h1 {
   z-index: 1;
 }
 
-/* ======= TENTANG BANNER ======= */
+/* =========================================
+   TENTANG BANNER
+========================================= */
 .tentang-banner {
   background-image: url('galeri/banner-toefl2.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
   height: 70vh;
   position: relative;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   color: white;
   text-align: center;
 }
+
 .tentang-banner::before {
   content: "";
   position: absolute;
@@ -90,21 +108,83 @@ h1 {
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 1;
 }
+
 .tentang-banner * {
   position: relative;
   z-index: 2;
 }
 
-/* ======= KONTEN ======= */
+/* =========================================
+   VIDEO CARD
+========================================= */
+
+.video-card {
+  position: relative;
+  overflow: hidden; /* agar efek zoom rapi */
+  border-radius: 10px;
+}
+
+.video-thumb {
+  position: relative;
+  display: block;
+}
+
+.video-thumb img {
+  width: 100%;
+  border-radius: 10px;
+  transition: 0.4s ease;
+}
+
+/* Hover efek gambar */
+.video-card:hover img {
+  transform: scale(1.05);
+  opacity: 0.85;
+}
+
+/* Tombol Play */
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: 0.3s ease;
+}
+
+/* Icon play warna merah */
+.video-play svg path {
+  fill: red;
+}
+
+/* Hover efek tombol play */
+.video-card:hover .video-play {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* =========================================
+   KONTEN / SECTION
+========================================= */
 section {
   padding: 60px 0;
 }
+
 .kelas-section {
   margin-bottom: 2rem;
 }
+
 .kelas-section h5 {
   color: #0d6efd;
 }
+
 .harga-box {
   background-color: #f8f9fa;
   border-left: 4px solid #0d6efd;
@@ -112,23 +192,29 @@ section {
   margin-bottom: 1rem;
 }
 
-/* ======= WHATSAPP FLOAT BUTTON ======= */
+/* =========================================
+   WHATSAPP FLOAT BUTTON
+========================================= */
 .whatsapp-float {
   position: fixed;
   width: 60px;
   height: 60px;
+
   bottom: 20px;
   right: 20px;
+
   background-color: #25d366;
   color: white;
   border-radius: 50%;
-  text-align: center;
-  z-index: 1000;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-  cursor: pointer;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+
+  z-index: 1000;
   transition: background 0.3s ease-in-out;
 }
 

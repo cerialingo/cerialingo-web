@@ -5,15 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beranda - CeriaLingo</title>
   <link rel="icon" href="logo.png" type="image/png">
+
+  <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+
   <meta name="google-site-verification" content="uRlp_Yjpyfp9JmsjXUQKkk8y3A31k2vZcjJ9KplgIu0" />
 
   <!-- AOS CSS -->
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Icons -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <!-- Navbar -->
@@ -26,16 +32,21 @@
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
         <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
         <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+
+        <!-- Dropdown -->
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="updateDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <a class="nav-link dropdown-toggle" href="#" id="updateDropdown" data-bs-toggle="dropdown">
             Update
           </a>
+
           <ul class="dropdown-menu" aria-labelledby="updateDropdown">
+
             <li class="dropdown-submenu">
               <a class="dropdown-item dropdown-toggle" href="#">Materi</a>
               <ul class="dropdown-menu">
@@ -45,6 +56,7 @@
                 <li><a class="dropdown-item" href="materi-toefl.html">TOEFL</a></li>
               </ul>
             </li>
+
             <li class="dropdown-submenu">
               <a class="dropdown-item dropdown-toggle" href="#">Target Belajar</a>
               <ul class="dropdown-menu">
@@ -54,132 +66,232 @@
                 <li><a class="dropdown-item" href="target-toefl.html">TOEFL</a></li>
               </ul>
             </li>
+
             <li><a class="dropdown-item" href="paket-harga.html">Paket Harga</a></li>
           </ul>
         </li>
+
         <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
       </ul>
     </div>
   </div>
 </nav>
+
 <!-- Banner -->
-<div class="banner text-white d-flex flex-column justify-content-center align-items-center text-center" data-aos="fade-right" data-aos-duration="2000"><br><br>
+<div class="banner text-white d-flex flex-column justify-content-center align-items-center text-center"
+     data-aos="fade-right" data-aos-duration="2000">
+  <br><br>
   <h1>Selamat Datang di <span class="text-warning">CeriaLingo</span></h1>
   <p>Website resmi layanan Les Privat Bahasa Inggris</p>
   <a href="paket-harga.html" class="btn btn-primary mt-3">Info Lebih Lanjut</a>
 </div>
-<!-- Banner -->
 
+<!-- VIDEO SECTION -->
+ 
+<div class="container my-4">
+  <div class="row g-3">
+      <div class="text-center mb-4">
+        <h3 class="section-title">🎬 Cerialingo Actions</h3>
+        <h4 class="section-desc"> Sekilas edukasi dan dokumentasi yang kami sajikan untuk meningkatkan belajar siswa ! </h4>
+      </div>
+    <!-- VIDEO CARD 1 -->
+    <div class="col-md-4">
+      <div class="video-card position-relative overflow-hidden rounded">
+
+        <a href="https://youtu.be/mFkrfqd4eqc" 
+           target="_blank" 
+           class="d-block position-relative video-thumb">
+
+          <div class="ratio ratio-16x9">
+            <img src="https://i.ytimg.com/vi/mFkrfqd4eqc/hqdefault.jpg" 
+                 class="w-100 h-100 object-fit-cover" alt="Video 1">
+          </div>
+
+          <div class="video-play position-absolute top-50 start-50 translate-middle 
+                      bg-white bg-opacity-75 rounded-circle p-3 shadow">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="black">
+              <path d="M8 5v14l11-7L8 5z"/>
+            </svg>
+          </div>
+
+        </a>
+      </div>
+
+      <div class="video-meta mt-2">
+        <h6 class="mb-1">English Drama|Bawang Merah and Bawang Putih</h6>
+        <small class="text-muted">15 November 2025</small>
+      </div>
+    </div>
+
+    <!-- VIDEO CARD 2 -->
+    <div class="col-md-4">
+      <div class="video-card position-relative overflow-hidden rounded">
+        <a href="https://youtu.be/UEu3B-UakUo" 
+           target="_blank" 
+           class="d-block position-relative video-thumb">
+          <div class="ratio ratio-16x9">
+            <img src="https://i.ytimg.com/vi/UEu3B-UakUo/hqdefault.jpg" 
+                 class="w-100 h-100 object-fit-cover" alt="Video 1">
+          </div>
+          <div class="video-play position-absolute top-50 start-50 translate-middle 
+                      bg-white bg-opacity-75 rounded-circle p-3 shadow">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="black">
+              <path d="M8 5v14l11-7L8 5z"/>
+            </svg>
+          </div>
+        </a>
+      </div>
+
+      <div class="video-meta mt-2">
+        <h6 class="mb-1">Latihan Interview Pertukaran Mahasiswa</h6>
+        <small class="text-muted">24 November 2025</small>
+      </div>
+    </div>
+    <!-- VIDEO CARD 3 -->
+    <div class="col-md-4">
+      <div class="video-card position-relative overflow-hidden rounded">
+
+        <a href="https://youtube.com/shorts/PHSVgLSTz80" 
+           target="_blank" 
+           class="d-block position-relative video-thumb">
+
+          <div class="ratio ratio-16x9">
+            <img src="https://i.ytimg.com/vi/PHSVgLSTz80/hqdefault.jpg" 
+                 class="w-100 h-100 object-fit-cover" alt="Video 1">
+          </div>
+
+          <div class="video-play position-absolute top-50 start-50 translate-middle 
+                      bg-white bg-opacity-75 rounded-circle p-3 shadow">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="black">
+              <path d="M8 5v14l11-7L8 5z"/>
+            </svg>
+          </div>
+        </a>
+      </div>
+      <div class="video-meta mt-2">
+        <h6 class="mb-1">Presentasi Anti Grogi</h6>
+        <small class="text-muted">31 Oktober 2025</small>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Sambutan -->
 <section class="hero py-5">
   <div class="container">
     <div class="row g-4 align-items-center">
 
-      <!-- Kolom Gambar -->
-      
       <div class="col-md-4 text-center" data-aos="fade-right" data-aos-duration="2000">
         <img src="gbr_3.png" alt="Hero Image" class="img-fluid rounded-circle shadow" width="250" height="250">
         <h5>Siti Mukaromah, M. Pd.</h5>
-        <p>CeriaLingo Academic English Instructor</p>       
+        <p>CeriaLingo Academic English Instructor</p>
       </div>
-      
-      <!-- Kolom Teks -->
+
       <div class="col-md-8 text-dark" data-aos="fade-left" data-aos-duration="2000">
-        <h3>
-          Belajar Bahasa Inggris <br/>
-          Bersama <span class="text-warning">CeriaLingo</span>
-        </h3>
+        <h3>Belajar Bahasa Inggris <br> Bersama <span class="text-warning">CeriaLingo</span></h3>
         <p>
-          Selamat datang di website resmi CeriaLingo! Layanan Les Privat Bahasa Inggris
-           untuk SD, SMP, SMA, Toefl, Kelas Umum dan Kelas By Request. Belajar lebih fokus  
-           dan menyenangkan bersama tutor berpengalaman. Jadwal fleksibel, materi sesuai 
-           jenjang Pendidikan atau tujuan belajar dan tersedia sesi trial gratis untuk siswa baru. 
+          Selamat datang di website resmi <strong>CeriaLingo</strong>! Layanan Les Privat Bahasa Inggris untuk SD, SMP, SMA, TOEFL, kelas umum, 
+          dan kelas by request. Belajar lebih fokus dan menyenangkan bersama tutor berpengalaman. Tersedia jadwal fleksibel, 
+          materi sesuai jenjang pendidikan, dan sesi <strong>trial gratis</strong> untuk siswa baru.
         </p>
+
         <p>
-          Melalui pendekatan pembelajaran yang interaktif, personal, dan sesuai dengan usia anak, kami 
-          berkomitmen memberikan pengalaman belajar yang tidak hanya bermakna, tetapi juga menyenangkan.
+          Dengan pendekatan pembelajaran yang interaktif, personal, dan sesuai usia anak, kami berkomitmen memberikan pengalaman belajar 
+          yang bermakna sekaligus menyenangkan.
         </p>
+
         <p>
-          Dengan tenaga pengajar yang ramah dan berpengalaman, serta metode yang fun dan komunikatif, kami siap menjadi mitra terbaik
-          Anda dalam mendampingi proses belajar buah hati tercinta.
+          Tenaga pengajar kami ramah, berpengalaman, dan menggunakan metode fun & komunikatif. CeriaLingo menjadi mitra terbaik 
+          dalam mendampingi proses belajar buah hati Anda.
         </p>
-        <p>
-          Mari bergabung bersama Cerialingo! Les privat Bahasa Inggris yang dirancang khusus agar siswa senang belajar, aktif berbicara, dan siap menghadapi pelajaran sekolah.
+
+        <p class="mb-0">
+          Mari bergabung bersama CeriaLingo! Les privat Bahasa Inggris yang dirancang agar siswa <strong>senang belajar</strong>, 
+          <strong>aktif berbicara</strong>, dan <strong>siap menghadapi pelajaran sekolah</strong>.
         </p>
       </div>
+
     </div>
   </div>
 </section>
+
+<!-- Tutor -->
 <div class="container text">
   <div class="row align-items-center">
+
     <div class="col-md-8" data-aos="fade-left" data-aos-duration="2000">
       <h4 class="text-start">Layanan Kami</h4>
       <ul>
-        <li>✅ Les Privat Bahasa Inggris (Kelas SD, SMP, SMA, Umum)</li>
+        <li>✅ Les Privat Bahasa Inggris (SD, SMP, SMA, Umum)</li>
         <li>✅ Les Privat Bahasa Inggris by request</li>
         <li>✅ Les Privat Toefl</li>
         <li>✅ Sesi interaktif & Variatif</li>
         <li>✅ Bonus worksheet dan Progress report</li>
-        <li>✅ Materi (Vocabulary, Grammar, Listening & Reading, Speaking Practice, and Writing)</li>
-        <li>✅ Metode pembelajaran (Daily Conversation, English Games, storytelling, Role Play / Mini drama.)</li>
+        <li>✅ Materi: Vocabulary, Grammar, Listening, Reading, Speaking, Writing</li>
+        <li>✅ Metode: Daily Conversation, English Games, Storytelling, Role Play</li>
       </ul>
-    
     </div>
+
     <div class="col-md-4 text-center" data-aos="fade-right" data-aos-duration="2000">
-        <img src="Miss_ida.jpg" alt="Hero Image" class="img-fluid rounded-circle shadow" width="250" height="250">
-        <h5>Saidatul Hidayati, S. Pd.</h5>
-        <p>CeriaLingo English tutor - UNNES Graduate</p>
-        <p></p>       
-      </div>
+      <img src="Miss_ida.jpg" alt="Hero Image" class="img-fluid rounded-circle shadow" width="250">
+      <h5>Saidatul Hidayati, S. Pd.</h5>
+      <p>CeriaLingo English tutor - UNNES Graduate</p>
+    </div>
+
   </div>
 </div>
-<footer class="bg-dark text-white text-center py-3">
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3 mt-4">
   <p class="mb-1">Alamat: Ds. Ngemplak RT 05 / 02 Mranggen Demak</p>
   <p class="mb-1">
     <a href="https://wa.me/6285385372988" target="_blank" class="text-white text-decoration-none">
       <i class="fab fa-whatsapp text-success"></i> Hubungi Kami
     </a>
   </p>
-  <p class="mb-0"><img src="https://visitor-badge.laobi.icu/badge?page_id=cerialingo.cerialingo-web" alt="visitor badge"/>&copy; 2025 CeriaLingo</p>
+  <p class="mb-0">
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=cerialingo.cerialingo-web" alt="visitor badge">
+    © 2025 CeriaLingo
+  </p>
 </footer>
+
 <!-- JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- AOS JS -->
+<!-- AOS -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>AOS.init();</script>
+
+<!-- Dropdown submenu -->
 <script>
-  AOS.init();
-</script>
-<script>
-  // Untuk dropdown bertingkat agar bisa diklik di HP
-  document.addEventListener("DOMContentLoaded", function () {
-    var dropdowns = document.querySelectorAll(".dropdown-submenu > a");
+document.addEventListener("DOMContentLoaded", function () {
+  const dropdowns = document.querySelectorAll(".dropdown-submenu > a");
 
-    dropdowns.forEach(function (dropdownToggle) {
-      dropdownToggle.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
+  dropdowns.forEach(function (toggle) {
+    toggle.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
 
-        let submenu = this.nextElementSibling;
-        if (submenu && submenu.classList.contains("dropdown-menu")) {
-          submenu.classList.toggle("show");
+      const submenu = this.nextElementSibling;
 
-          // Tutup sub-menu lain yang terbuka
-          this.closest(".dropdown-menu").querySelectorAll(".dropdown-menu").forEach(function (el) {
-            if (el !== submenu) el.classList.remove("show");
-          });
-        }
-      });
-    });
+      if (submenu) {
+        submenu.classList.toggle("show");
 
-    // Tutup semua submenu saat klik di luar
-    document.addEventListener("click", function () {
-      document.querySelectorAll(".dropdown-menu .show").forEach(function (el) {
-        el.classList.remove("show");
-      });
+        this.closest(".dropdown-menu")
+            .querySelectorAll(".dropdown-menu")
+            .forEach(el => {
+              if (el !== submenu) el.classList.remove("show");
+            });
+      }
     });
   });
+
+  document.addEventListener("click", function () {
+    document.querySelectorAll(".dropdown-menu .show")
+      .forEach(el => el.classList.remove("show"));
+  });
+});
 </script>
+
 </body>
 </html>
