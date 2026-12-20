@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beranda - CeriaLingo</title>
+  <meta name="description" content="CeriaLingo Academy - Layanan belajar Bahasa Inggris yang menyenangkan untuk SD, SMP, SMA, Umum, dan persiapan TOEFL.">
+  <meta name="google-site-verification" content="uRlp_Yjpyfp9JmsjXUQKkk8y3A31k2vZcjJ9KplgIu0" />
   <link rel="icon" href="logo.png" type="image/png">
 
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <meta name="google-site-verification" content="uRlp_Yjpyfp9JmsjXUQKkk8y3A31k2vZcjJ9KplgIu0" />
-
   <!-- AOS CSS -->
   <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
   <!-- Icons -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -26,31 +26,29 @@
 <nav class="navbar navbar-expand-lg bg-dark navbar-dark sticky-top">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center" href="index.html">
-      <img src="logo.png" alt="Logo" width="30" height="30" class="me-2">
-      <h5 class="mb-0 text-warning">CeriaLingo</h5>
+      <img src="logo.png" alt="Logo CeriaLingo" width="30" height="30" class="me-2">
+      <span class="h5 mb-0 text-warning fw-bold">CeriaLingo</span>
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Beranda</a></li>
         <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
         <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
 
         <!-- Dropdown -->
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="updateDropdown" data-bs-toggle="dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="updateDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Update
           </a>
-
           <ul class="dropdown-menu" aria-labelledby="updateDropdown">
-
             <li class="dropdown-submenu">
               <a class="dropdown-item dropdown-toggle" href="#">Materi</a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="materi-sd.html">SD (Youg Learners)</a></li>
+                <li><a class="dropdown-item" href="materi-sd.html">SD (Young Learners)</a></li>
                 <li><a class="dropdown-item" href="materi-smp.html">SMP SMA (Teen English)</a></li>
                 <li><a class="dropdown-item" href="materi-smu.html">UMUM (Adult English)</a></li>
                 <li><a class="dropdown-item" href="materi-toefl.html">TOEFL Preparation</a></li>
@@ -60,7 +58,7 @@
             <li class="dropdown-submenu">
               <a class="dropdown-item dropdown-toggle" href="#">Target Belajar</a>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="target-sd.html">SD (Youg Learners)</a></li>
+                <li><a class="dropdown-item" href="target-sd.html">SD (Young Learners)</a></li>
                 <li><a class="dropdown-item" href="target-smp.html">SMP SMA (Teen English)</a></li>
                 <li><a class="dropdown-item" href="target-smu.html">UMUM (Adult English)</a></li>
                 <li><a class="dropdown-item" href="target-toefl.html">TOEFL Preparation</a></li>
@@ -78,90 +76,86 @@
 </nav>
 
 <!-- Banner -->
-<div class="banner text-white d-flex flex-column justify-content-center align-items-center text-center"
-     data-aos="fade-right" data-aos-duration="2000">
-  <br><br>
-  <h1>Selamat Datang di <span class="text-warning">CeriaLingo</span></h1>
-  <p>Website resmi layanan Belajar Bahasa Inggris</p>
-  <a href="paket-harga.html" class="btn btn-primary mt-3">Info Lebih Lanjut</a>
-</div>
+<header class="banner text-white d-flex flex-column justify-content-center align-items-center text-center py-5"
+        data-aos="fade-right" data-aos-duration="1500">
+  <div class="container py-4">
+    <h1 class="fw-bold">Selamat Datang di <span class="text-warning">CeriaLingo</span></h1>
+    <p class="lead mb-0">Website resmi layanan Belajar Bahasa Inggris</p>
+    <a href="paket-harga.html" class="btn btn-primary mt-4 px-4 py-2">Info Lebih Lanjut</a>
+  </div>
+</header>
 
 <!-- VIDEO SECTION -->
- 
-<div class="container my-4">
-  <div class="row g-3">
-      <div class="text-center mb-4">
-        <h3 class="section-title">🎬 Cerialingo Actions</h3>
-        <h4 class="section-desc"> Sekilas edukasi dan dokumentasi yang kami sajikan untuk meningkatkan belajar siswa ! </h4>
-      </div>
+<section class="container my-5">
+  <div class="text-center mb-4">
+    <h3 class="section-title fw-bold">🎬 CeriaLingo Actions</h3>
+    <p class="section-desc text-muted fs-5">Sekilas edukasi dan dokumentasi yang kami sajikan untuk meningkatkan belajar siswa!</p>
+  </div>
+
+  <div class="row g-4">
     <!-- VIDEO CARD 1 -->
     <div class="col-md-4">
-      <div class="video-card position-relative overflow-hidden rounded">
-
-        <a href="https://youtu.be/mFkrfqd4eqc" 
-           target="_blank" 
+      <div class="video-card position-relative overflow-hidden rounded shadow-sm">
+        <a href="https://youtu.be/mFkrfqd4eqc"
+           target="_blank"
+           rel="noopener noreferrer"
            class="d-block position-relative video-thumb">
-
           <div class="ratio ratio-16x9">
-            <img src="https://i.ytimg.com/vi/mFkrfqd4eqc/hqdefault.jpg" 
-                 class="w-100 h-100 object-fit-cover" alt="Video 1">
+            <img src="https://i.ytimg.com/vi/mFkrfqd4eqc/hqdefault.jpg"
+                 class="w-100 h-100 object-fit-cover"
+                 alt="English Drama: Bawang Merah and Bawang Putih">
           </div>
-
-          <div class="video-play position-absolute top-50 start-50 translate-middle 
-                      bg-white bg-opacity-75 rounded-circle p-3 shadow">
+          <div class="video-play position-absolute top-50 start-50 translate-middle bg-white bg-opacity-75 rounded-circle p-3 shadow">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="black">
               <path d="M8 5v14l11-7L8 5z"/>
             </svg>
           </div>
-
         </a>
       </div>
-
       <div class="video-meta mt-2">
-        <h6 class="mb-1">English Drama|Bawang Merah and Bawang Putih</h6>
+        <h6 class="mb-1 fw-semibold">English Drama | Bawang Merah and Bawang Putih</h6>
         <small class="text-muted">15 November 2025</small>
       </div>
     </div>
 
     <!-- VIDEO CARD 2 -->
     <div class="col-md-4">
-      <div class="video-card position-relative overflow-hidden rounded">
-        <a href="https://youtu.be/UEu3B-UakUo" 
-           target="_blank" 
+      <div class="video-card position-relative overflow-hidden rounded shadow-sm">
+        <a href="https://youtu.be/UEu3B-UakUo"
+           target="_blank"
+           rel="noopener noreferrer"
            class="d-block position-relative video-thumb">
           <div class="ratio ratio-16x9">
-            <img src="https://i.ytimg.com/vi/UEu3B-UakUo/hqdefault.jpg" 
-                 class="w-100 h-100 object-fit-cover" alt="Video 1">
+            <img src="https://i.ytimg.com/vi/UEu3B-UakUo/hqdefault.jpg"
+                 class="w-100 h-100 object-fit-cover"
+                 alt="Latihan Interview Pertukaran Mahasiswa">
           </div>
-          <div class="video-play position-absolute top-50 start-50 translate-middle 
-                      bg-white bg-opacity-75 rounded-circle p-3 shadow">
+          <div class="video-play position-absolute top-50 start-50 translate-middle bg-white bg-opacity-75 rounded-circle p-3 shadow">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="black">
               <path d="M8 5v14l11-7L8 5z"/>
             </svg>
           </div>
         </a>
       </div>
-
       <div class="video-meta mt-2">
-        <h6 class="mb-1">Latihan Interview Pertukaran Mahasiswa</h6>
+        <h6 class="mb-1 fw-semibold">Latihan Interview Pertukaran Mahasiswa</h6>
         <small class="text-muted">24 November 2025</small>
       </div>
     </div>
+
     <!-- VIDEO CARD 3 -->
     <div class="col-md-4">
-      <div class="video-card position-relative overflow-hidden rounded">
-
-        <a href="https://youtube.com/shorts/PHSVgLSTz80" 
-           target="_blank" 
+      <div class="video-card position-relative overflow-hidden rounded shadow-sm">
+        <a href="https://youtube.com/shorts/PHSVgLSTz80"
+           target="_blank"
+           rel="noopener noreferrer"
            class="d-block position-relative video-thumb">
-
           <div class="ratio ratio-16x9">
-            <img src="https://i.ytimg.com/vi/PHSVgLSTz80/hqdefault.jpg" 
-                 class="w-100 h-100 object-fit-cover" alt="Video 1">
+            <img src="https://i.ytimg.com/vi/PHSVgLSTz80/hqdefault.jpg"
+                 class="w-100 h-100 object-fit-cover"
+                 alt="Presentasi Anti Grogi">
           </div>
-
-          <div class="video-play position-absolute top-50 start-50 translate-middle 
-                      bg-white bg-opacity-75 rounded-circle p-3 shadow">
+          <div class="video-play position-absolute top-50 start-50 translate-middle bg-white bg-opacity-75 rounded-circle p-3 shadow">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="black">
               <path d="M8 5v14l11-7L8 5z"/>
             </svg>
@@ -169,291 +163,222 @@
         </a>
       </div>
       <div class="video-meta mt-2">
-        <h6 class="mb-1">Presentasi Anti Grogi</h6>
+        <h6 class="mb-1 fw-semibold">Presentasi Anti Grogi</h6>
         <small class="text-muted">31 Oktober 2025</small>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Sambutan -->
 <section class="hero py-5">
   <div class="container">
     <div class="row g-4 align-items-center">
-
-      <div class="col-md-4 text-center" data-aos="fade-right" data-aos-duration="2000">
-        <img src="gbr_3.png" alt="Hero Image" class="img-fluid rounded-circle shadow" width="250" height="250">
-        <h5>Siti Mukaromah, M. Pd.</h5>
-        <p>CeriaLingo Academy English Instructor</p>
+      <div class="col-md-4 text-center" data-aos="fade-right" data-aos-duration="1500">
+        <img src="gbr_3.png"
+             alt="Siti Mukaromah, M.Pd."
+             class="img-fluid rounded-circle shadow mb-3"
+             style="width: 250px; height: 250px; object-fit: cover;">
+        <h5 class="fw-bold mb-1">Siti Mukaromah, M.Pd.</h5>
+        <p class="text-muted mb-0">CeriaLingo Academy English Instructor</p>
       </div>
 
-      <div class="col-md-8 text-dark" data-aos="fade-left" data-aos-duration="2000">
-        <h3>Belajar Bahasa Inggris <br> Bersama <span class="text-warning">CeriaLingo</span> Learn with Joy, Real Progress</h3>
+      <div class="col-md-8 text-dark" data-aos="fade-left" data-aos-duration="1500">
+        <h3 class="fw-bold mb-3">Belajar Bahasa Inggris <br> Bersama <span class="text-warning">CeriaLingo</span> — Learn with Joy, Real Progress</h3>
         <p>
-          Selamat datang di website resmi <strong>CeriaLingo</strong>! tempat belajar bahasa Inggris yang membantu setiap siswa berkembang sesuai usia dan kemampuannya.
+          Selamat datang di website resmi <strong>CeriaLingo</strong>! Tempat belajar bahasa Inggris yang membantu setiap siswa berkembang sesuai usia dan kemampuannya.
         </p>
-
         <p>
-          Kami percaya bahwa setiap siswa memiliki kebutuhan dan kemampuan belajar yang berbeda. Oleh karena itu, setiap siswa baru akan mengikuti Placement Test sebelum bergabung. Hasil tes digunakan untuk menentukan level belajar yang paling sesuai sehingga proses pembelajaran menjadi lebih efektif, nyaman, dan terarah.
+          Kami percaya bahwa setiap siswa memiliki kebutuhan dan kemampuan belajar yang berbeda. Oleh karena itu, setiap siswa baru akan mengikuti <strong>Placement Test</strong> sebelum bergabung. Hasil tes digunakan untuk menentukan level belajar yang paling sesuai sehingga proses pembelajaran menjadi lebih efektif, nyaman, dan terarah.
         </p>
-
-        <p>Setiap program berlangsung selama 3 bulan (36 pertemuan) dengan target belajar yang jelas. Di akhir program, siswa mengikuti Final Test sebagai evaluasi capaian belajar. Siswa yang menyelesaikan program akan memperoleh Certificate of Completion yang dilengkapi dengan Academic Progress Report, berisi hasil evaluasi dan rekomendasi untuk melanjutkan ke level berikutnya.</p>
-
-        <!--<p class="mb-0">
-          Mari bergabung bersama CeriaLingo! Les privat Bahasa Inggris yang dirancang agar siswa <strong>senang belajar</strong>, 
-          <strong>aktif berbicara</strong>, dan <strong>siap menghadapi pelajaran sekolah</strong>.
-        </p>-->
+        <p class="mb-0">
+          Setiap program berlangsung selama 3 bulan (36 pertemuan) dengan target belajar yang jelas. Di akhir program, siswa mengikuti <strong>Final Test</strong> sebagai evaluasi capaian belajar. Siswa yang menyelesaikan program akan memperoleh <strong>Certificate of Completion</strong> yang dilengkapi dengan <strong>Academic Progress Report</strong>, berisi hasil evaluasi dan rekomendasi untuk melanjutkan ke level berikutnya.
+        </p>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- Tutor -->
-<!-- ===== LAYANAN KAMI ===== -->
+<!-- ===== TUTOR TEAM & LAYANAN KAMI ===== -->
 <section class="py-5 bg-light">
+  <div class="container">
 
-    <div class="container">
-
-        <!-- Judul -->
-        <div class="text-center mb-5" data-aos="fade-up">
-            <h2 class="fw-bold text-primary">Layanan Kami</h2>
-            <p class="text-muted">
-                CeriaLingo Academy menyediakan layanan pembelajaran bahasa Inggris yang dirancang untuk mendukung perkembangan setiap siswa.
-            </p>
-        </div>
-
-        <!-- Foto Tutor -->
-        <div class="row justify-content-center mb-5">
-
-            <div class="col-lg-4 text-center"
-                 data-aos="zoom-in"
-                 data-aos-duration="1500">
-
-                <img src="Miss_ida.jpg"
-                     alt="Saidatul Hidayati"
-                     class="img-fluid rounded-circle shadow-lg border border-4 border-white"
-                     style="width:260px;height:260px;object-fit:cover;">
-
-                <h3 class="fw-bold mt-4 mb-1">
-                    Saidatul Hidayati, S.Pd.
-                </h3>
-
-                <p class="text-muted mb-0">
-                    English Tutor
-                </p>
-
-                <p class="text-primary fw-semibold">
-                    CeriaLingo Academy • UNNES Graduate
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- Card -->
-        <div class="row g-4">
-
-            <!-- Layanan -->
-            <div class="col-lg-6"
-                 data-aos="fade-right"
-                 data-aos-duration="1200">
-
-                <div class="service-card h-100">
-
-                    <h3 class="text-primary fw-bold mb-4">
-                        <i class="fa-solid fa-handshake"></i>
-                        Layanan Kami
-                    </h3>
-
-                    <div class="mb-4">
-
-                        <h5 class="fw-bold">
-                            <i class="fa-solid fa-clipboard-check text-success"></i>
-                            Placement Test
-                        </h5>
-
-                        <p>
-                            Tes awal untuk menentukan level belajar yang sesuai
-                            dengan kemampuan setiap siswa.
-                        </p>
-
-                    </div>
-
-                    <div class="mb-4">
-
-                        <h5 class="fw-bold">
-                            <i class="fa-solid fa-users text-success"></i>
-                            Interactive Learning
-                        </h5>
-
-                        <p>
-                            Pembelajaran aktif, komunikatif, dan menyenangkan
-                            bersama tutor yang ramah dan berpengalaman.
-                        </p>
-
-                    </div>
-
-                    <div class="mb-4">
-
-                        <h5 class="fw-bold">
-                            <i class="fa-solid fa-book-open text-success"></i>
-                            Learning Materials
-                        </h5>
-
-                        <p>
-                            Setiap siswa memperoleh
-                            <strong>Student Handbook</strong>
-                            yang berisi materi, latihan,
-                            dan aktivitas pembelajaran.
-                        </p>
-
-                    </div>
-
-                    <div class="mb-4">
-
-                        <h5 class="fw-bold">
-                            <i class="fa-solid fa-chart-line text-success"></i>
-                            Final Test & Academic Progress Report
-                        </h5>
-
-                        <p>
-                            Evaluasi akhir program untuk mengukur perkembangan
-                            belajar siswa.
-                        </p>
-
-                    </div>
-
-                    <div>
-
-                        <h5 class="fw-bold">
-                            <i class="fa-solid fa-award text-success"></i>
-                            Certificate of Completion
-                        </h5>
-
-                        <p class="mb-0">
-                            Sertifikat penyelesaian program disertai
-                            Academic Progress Report sebagai dokumentasi
-                            hasil belajar dan rekomendasi level berikutnya.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Program -->
-            <div class="col-lg-6"
-                 data-aos="fade-left"
-                 data-aos-duration="1200">
-
-                <div class="service-card h-100">
-
-                    <h3 class="text-primary fw-bold mb-4">
-
-                        <i class="fa-solid fa-graduation-cap"></i>
-
-                        Program Kami
-
-                    </h3>
-
-                    <div class="mb-4">
-
-                        <h5 class="fw-bold">
-                            👧 Young Learners (6–12 Years)
-                        </h5>
-
-                        <p>
-                            Program Bahasa Inggris untuk siswa SD.
-                            <br>
-                            <strong>Level :</strong>
-                            Primary Pre-A1,
-                            Primary A1,
-                            Primary A2.
-                        </p>
-
-                    </div>
-
-                    <div class="mb-4">
-
-                        <h5 class="fw-bold">
-                            🧑 Teen English (12–18 Years)
-                        </h5>
-
-                        <p>
-                            Program Bahasa Inggris untuk siswa SMP dan SMA.
-                            <br>
-                            <strong>Level :</strong>
-                            Teen A1,
-                            Teen A2,
-                            Teen B1,
-                            Upper Teen B1,
-                            Upper Teen B2.
-                        </p>
-
-                    </div>
-
-                    <div class="mb-4">
-
-                        <h5 class="fw-bold">
-                            🎓 Adult English (18+ Years)
-                        </h5>
-
-                        <p>
-                            Program Bahasa Inggris untuk mahasiswa,
-                            karyawan, profesional,
-                            dan masyarakat umum.
-                        </p>
-
-                    </div>
-
-                    <div>
-
-                        <h5 class="fw-bold">
-                            📖 TOEFL Preparation
-                        </h5>
-
-                        <p class="mb-0">
-                            Program persiapan TOEFL
-                            untuk membantu meningkatkan kemampuan
-                            serta skor TOEFL secara optimal.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
+    <!-- Judul Tutor -->
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="fw-bold text-primary">CeriaLingo Academy</h2>
+      <h4 class="text-muted">TUTOR TEAM</h4>
     </div>
 
+    <!-- Foto Tutor Carousel -->
+    <div class="row justify-content-center mb-5 pb-4">
+      <div class="col-lg-5 text-center" data-aos="zoom-in" data-aos-duration="1500">
+
+        <div id="tutorCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+          <!-- Titik Indikator -->
+          <div class="carousel-indicators" style="bottom: -35px;">
+            <button type="button" data-bs-target="#tutorCarousel" data-bs-slide-to="0" class="active bg-primary" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#tutorCarousel" data-bs-slide-to="1" class="bg-primary" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#tutorCarousel" data-bs-slide-to="2" class="bg-primary" aria-label="Slide 3"></button>
+          </div>
+
+          <!-- Isi Slide -->
+          <div class="carousel-inner py-2">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <img src="Miss_ida.jpg"
+                   alt="Saidatul Hidayati, S.Pd."
+                   class="img-fluid rounded-circle shadow-lg border border-4 border-white mx-auto d-block"
+                   style="width:260px;height:260px;object-fit:cover;">
+              <h3 class="fw-bold mt-4 mb-1">Saidatul Hidayati, S.Pd.</h3>
+              <p class="text-muted mb-0">English Tutor</p>
+              <p class="text-primary fw-semibold">CeriaLingo Academy • UNNES Graduate</p>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <img src="3.miss Izzuki.png"
+                   alt="Izzuki, S.S."
+                   class="img-fluid rounded-circle shadow-lg border border-4 border-white mx-auto d-block"
+                   style="width:260px;height:260px;object-fit:cover;">
+              <h3 class="fw-bold mt-4 mb-1">Izzuki, S.S.</h3>
+              <p class="text-muted mb-0">English Tutor</p>
+              <p class="text-primary fw-semibold">CeriaLingo Academy • UNDIP Graduate</p>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item">
+              <img src="gbr_3.png"
+                   alt="Siti Mukaromah, M.Pd."
+                   class="img-fluid rounded-circle shadow-lg border border-4 border-white mx-auto d-block"
+                   style="width:260px;height:260px;object-fit:cover;">
+              <h3 class="fw-bold mt-4 mb-1">Siti Mukaromah, M.Pd.</h3>
+              <p class="text-muted mb-0">English Tutor</p>
+              <p class="text-primary fw-semibold">CeriaLingo Academy • UNNES Graduate</p>
+            </div>
+          </div>
+
+          <!-- Tombol Panah Kiri & Kanan -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#tutorCarousel" data-bs-slide="prev" style="height: 260px;">
+            <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#tutorCarousel" data-bs-slide="next" style="height: 260px;">
+            <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Judul Layanan -->
+    <div class="text-center mb-5 mt-4" data-aos="fade-up">
+      <h2 class="fw-bold text-primary">Layanan Kami</h2>
+      <p class="text-muted fs-5 mx-auto" style="max-width: 750px;">
+        CeriaLingo Academy menyediakan layanan pembelajaran bahasa Inggris yang dirancang untuk mendukung perkembangan setiap siswa.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Kolom Layanan -->
+      <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1200">
+        <div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+          <h3 class="text-primary fw-bold mb-4">
+            <i class="fa-solid fa-handshake me-2"></i>Layanan Kami
+          </h3>
+
+          <div class="mb-4">
+            <h5 class="fw-bold"><i class="fa-solid fa-clipboard-check text-success me-2"></i>Placement Test</h5>
+            <p class="mb-0">Tes awal untuk menentukan level belajar yang sesuai dengan kemampuan setiap siswa.</p>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold"><i class="fa-solid fa-users text-success me-2"></i>Interactive Learning</h5>
+            <p class="mb-0">Pembelajaran aktif, komunikatif, dan menyenangkan bersama tutor yang ramah dan berpengalaman.</p>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold"><i class="fa-solid fa-book-open text-success me-2"></i>Learning Materials</h5>
+            <p class="mb-0">Setiap siswa memperoleh <strong>Student Handbook</strong> yang berisi materi, latihan, dan aktivitas pembelajaran.</p>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold"><i class="fa-solid fa-chart-line text-success me-2"></i>Final Test &amp; Academic Progress Report</h5>
+            <p class="mb-0">Evaluasi akhir program untuk mengukur perkembangan belajar siswa.</p>
+          </div>
+
+          <div>
+            <h5 class="fw-bold"><i class="fa-solid fa-award text-success me-2"></i>Certificate of Completion</h5>
+            <p class="mb-0">Sertifikat penyelesaian program disertai Academic Progress Report sebagai dokumentasi hasil belajar dan rekomendasi level berikutnya.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Program -->
+      <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1200">
+        <div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+          <h3 class="text-primary fw-bold mb-4">
+            <i class="fa-solid fa-graduation-cap me-2"></i>Program Kami
+          </h3>
+
+          <div class="mb-4">
+            <h5 class="fw-bold">👧 Young Learners (6–12 Years)</h5>
+            <p class="mb-0">
+              Program Bahasa Inggris untuk siswa SD.<br>
+              <strong>Level:</strong> Primary Pre-A1, Primary A1, Primary A2.
+            </p>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold">🧑 Teen English (12–18 Years)</h5>
+            <p class="mb-0">
+              Program Bahasa Inggris untuk siswa SMP dan SMA.<br>
+              <strong>Level:</strong> Teen A1, Teen A2, Teen B1, Upper Teen B1, Upper Teen B2.
+            </p>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold">🎓 Adult English (18+ Years)</h5>
+            <p class="mb-0">Program Bahasa Inggris untuk mahasiswa, karyawan, profesional, dan masyarakat umum.</p>
+          </div>
+
+          <div>
+            <h5 class="fw-bold">📖 TOEFL Preparation</h5>
+            <p class="mb-0">Program persiapan TOEFL untuk membantu meningkatkan kemampuan serta skor TOEFL secara optimal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </section>
 
 <!-- Footer -->
 <footer class="bg-dark text-white text-center py-3 mt-4">
   <p class="mb-1">Alamat: Ds. Ngemplak RT 05 / 02 Mranggen Demak</p>
   <p class="mb-1">
-    <a href="https://wa.me/6285385372988" target="_blank" class="text-white text-decoration-none">
-      <i class="fab fa-whatsapp text-success"></i> Hubungi Kami
+    <a href="https://wa.me/6285385372988" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none">
+      <i class="fab fa-whatsapp text-success me-1"></i>Hubungi Kami
     </a>
   </p>
   <p class="mb-0">
-    <img src="https://visitor-badge.laobi.icu/badge?page_id=cerialingo.cerialingo-web" alt="visitor badge">
+    <img src="https://visitor-badge.laobi.icu/badge?page_id=cerialingo.cerialingo-web" alt="Visitor Badge" class="me-1">
     © 2025 CeriaLingo
   </p>
 </footer>
 
-<!-- JS -->
+<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- AOS -->
+<!-- AOS JS -->
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script>AOS.init();</script>
+<script>
+  AOS.init({
+    once: true // Animasi hanya berjalan sekali saat di-scroll agar tidak terasa berat
+  });
+</script>
 
-<!-- Dropdown submenu -->
+<!-- Dropdown Submenu JS -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const dropdowns = document.querySelectorAll(".dropdown-submenu > a");
@@ -464,21 +389,21 @@ document.addEventListener("DOMContentLoaded", function () {
       e.stopPropagation();
 
       const submenu = this.nextElementSibling;
-
       if (submenu) {
         submenu.classList.toggle("show");
 
-        this.closest(".dropdown-menu")
-            .querySelectorAll(".dropdown-menu")
-            .forEach(el => {
-              if (el !== submenu) el.classList.remove("show");
-            });
+        const parentMenu = this.closest(".dropdown-menu");
+        if (parentMenu) {
+          parentMenu.querySelectorAll(".dropdown-menu.show").forEach(el => {
+            if (el !== submenu) el.classList.remove("show");
+          });
+        }
       }
     });
   });
 
   document.addEventListener("click", function () {
-    document.querySelectorAll(".dropdown-menu .show")
+    document.querySelectorAll(".dropdown-submenu .dropdown-menu.show")
       .forEach(el => el.classList.remove("show"));
   });
 });
