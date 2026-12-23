@@ -167,30 +167,64 @@
 </section>
 
 <!-- Kontak dan Maps -->
-<section class="contact-info">
+<section class="contact-info py-5">
   <div class="container">
-    <div class="row g-4">
-      <div class="col-md-7 pt-5">
-        <h4>Alamat CeriaLingo</h4>
-        <p>Ds. Ngemplak RT 05 / 02 Mranggen Demak. 59567</p>
-        <p><strong>Kontak WhatsApp:</strong>
-          <span id="wa-button" class="btn btn-success btn-sm ms-2">
-            <i class="fab fa-whatsapp"></i> Hubungi Kami
-          </span>
-        </p>
-        <p><strong>Email:</strong> sitimukaromah741@gmail.com</p>
-      </div>
-      <div class="col-md-5">
-        <h4>Lokasi Kami</h4>
-        <div class="ratio ratio-4x3">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d247.4984646543072!2d110.52152318681863!3d-7.012171878402316!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sid!2sid!4v1747643371341!5m2!1sid!2sid" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
+    <div class="row g-4 align-items-stretch">
+      
+      <!-- Kolom Kiri: Info Kontak & Alamat -->
+      <div class="col-lg-4 col-md-12">
+        <div class="h-100 d-flex flex-column justify-content-center p-4 bg-light text-dark rounded shadow-sm">
+          <h4 class="fw-bold mb-3 text-dark">Alamat CeriaLingo</h4>
+          <p class="mb-3 text-dark">
+            Ds. Ngemplak RT 05 / 02<br>
+            Mranggen, Demak. 59567
+          </p>
+
+          <p class="mb-3 text-dark">
+            <strong>Kontak WhatsApp:</strong><br>
+            <span id="wa-button" class="btn btn-success btn-sm mt-2" style="cursor: pointer;">
+              <i class="fab fa-whatsapp me-1"></i> Hubungi Kami
+            </span>
+          </p>
+
+          <p class="mb-0 text-dark">
+            <strong>Email:</strong><br>
+            <a href="mailto:sitimukaromah741@gmail.com" class="text-decoration-none text-primary">
+              sitimukaromah741@gmail.com
+            </a>
+          </p>
         </div>
       </div>
+
+      <!-- Kolom Tengah: Foto Lokasi -->
+      <div class="col-lg-4 col-md-6">
+        <div class="h-100 d-flex flex-column">
+          <h4 class="fw-bold mb-3">Foto Lokasi</h4>
+          <div class="ratio ratio-4x3 shadow-sm rounded overflow-hidden mt-auto">
+            <img 
+              src="Cerialingo Academy.jpg" 
+              class="object-fit-cover w-100 h-100" 
+              alt="Lokasi Cerialingo Academy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Peta Google Maps -->
+      <div class="col-lg-4 col-md-6">
+        <div class="h-100 d-flex flex-column">
+          <h4 class="fw-bold mb-3">Peta Lokasi</h4>
+          <div class="ratio ratio-4x3 shadow-sm rounded overflow-hidden mt-auto">
+            <iframe 
+              src="https://maps.google.com/maps?q=Cerialingo%20Academy&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
