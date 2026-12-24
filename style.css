@@ -173,9 +173,11 @@ h1 {
 /* =========================================
    KONTEN / SECTION
 ========================================= */
-section {
-  padding: 60px 0;
-}
+
+.form-section {
+      background-color: #f8f9fa;
+      padding: 15px 0 40px 0 !important;
+    }
 
 .kelas-section {
   margin-bottom: 2rem;

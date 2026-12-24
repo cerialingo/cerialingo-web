@@ -102,7 +102,7 @@
 
 
 <!-- Ajakan -->
-<section class="text-center py-5 bg-light">
+ <section class="text-center bg-light" style="padding-top: 25px !important; padding-bottom: 10px !important;">
   <div class="container">
     <img src="bnrkontak.png" alt="Gabung CeriaLingo" class="rounded-circle shadow" width="350" height="350" data-aos="fade-right" data-aos-duration="2000"/>
     <h2 class="mt-4 fw-bold">Mulai Perjalanan Belajarmu Bersama CeriaLingo!</h2>
@@ -113,16 +113,12 @@
 </section>
 
 <!-- Formulir -->
-<section class="form-section">
+<section class="form-section" style="padding-top: 10px !important; padding-bottom: 40px !important;">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8">
         <div class="form-box">
-          <form action="https://formsubmit.co/sitimukaromah741@gmail.com" method="POST">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="box">
-            <input type="hidden" name="_autoresponse" value="Terima kasih! Formulir Anda sudah kami terima dan akan segera kami proses.">
-
+          <form id="formPendaftaran">
             <div class="mb-3">
               <label for="nama" class="form-label">Nama Lengkap</label>
               <input type="text" class="form-control" id="nama" name="Nama Lengkap" required />
@@ -136,6 +132,11 @@
             <div class="mb-3">
               <label for="telepon" class="form-label">No. WA / Telepon</label>
               <input type="tel" class="form-control" id="telepon" name="Nomor Telepon" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="asal_sekolah" class="form-label">Asal Sekolah</label>
+              <input type="text" class="form-control" id="asal_sekolah" name="Asal Sekolah" required />
             </div>
 
             <div class="mb-3">
@@ -158,7 +159,7 @@
               </select>
             </div>
 
-            <button type="submit" class="btn btn-primary">Kirim Pendaftaran</button>
+            <button type="submit" id="btnSubmit" class="btn btn-primary">Kirim Pendaftaran</button>
           </form>
         </div>
       </div>
@@ -268,6 +269,46 @@
   const floatBtn = document.getElementById("wa-float");
   floatBtn.addEventListener("click", () => {
     window.open(waLink, "_blank");
+  });
+
+  // Kirim Formulir ke Database Python + WhatsApp
+  document.getElementById("formPendaftaran").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById("btnSubmit");
+    btn.disabled = true;
+    btn.innerText = "Mengirim...";
+
+    const dataSiswa = {
+      nama: document.getElementById("nama").value,
+      alamat: document.getElementById("alamat").value,
+      telepon: document.getElementById("telepon").value,
+      asal_sekolah: document.getElementById("asal_sekolah").value,
+      kelas: document.getElementById("kelas").value
+    };
+
+    try {
+      await fetch("https://omahbelajar.pythonanywhere.com/daftar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dataSiswa)
+      });
+    } catch (error) {
+      console.error("Gagal simpan ke database:", error);
+    }
+
+    const pesanWa = `Halo Kak, saya ingin mendaftar di CeriaLingo.%0A%0A` +
+                    `Nama Lengkap: ${encodeURIComponent(dataSiswa.nama)}%0A` +
+                    `Alamat: ${encodeURIComponent(dataSiswa.alamat)}%0A` +
+                    `No. WA/Telepon: ${encodeURIComponent(dataSiswa.telepon)}%0A` +
+                    `Asal Sekolah: ${encodeURIComponent(dataSiswa.asal_sekolah)}%0A` +
+                    `Kelas: ${encodeURIComponent(dataSiswa.kelas)}`;
+
+    btn.disabled = false;
+    btn.innerText = "Kirim Pendaftaran";
+    document.getElementById("formPendaftaran").reset();
+
+    window.open(`https://wa.me/${decodedNumber}?text=${pesanWa}`, "_blank");
   });
 </script>
 <script>
