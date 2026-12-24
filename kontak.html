@@ -394,7 +394,7 @@
     doc.save(namaFile);
 
     // 3. Siapkan & Buka WhatsApp
-    const pesanWa = `Halo Kak, saya sudah melakukan mendaftar di CeriaLingo.%0A%0A` +
+    const pesanWa = `Halo Kak, saya sudah mendaftar di CeriaLingo.%0A%0A` +
                     `Nama Lengkap: ${encodeURIComponent(dataSiswa.nama)}%0A` +
                     `Jenis Kelamin: ${encodeURIComponent(dataSiswa.jenis_kelamin)}%0A` +
                     `Nama Orang Tua: ${encodeURIComponent(dataSiswa.nama_ortu)}%0A` +
@@ -407,7 +407,10 @@
     btn.innerText = "Kirim Pendaftaran";
     document.getElementById("formPendaftaran").reset();
 
-    window.open(`https://wa.me/${decodedNumber}?text=${pesanWa}`, "_blank");
+    // Beri jeda 0.5 detik agar download PDF selesai dipicu, lalu buka WA
+    setTimeout(() => {
+      window.location.href = `https://wa.me/${decodedNumber}?text=${pesanWa}`;
+    }, 500);
   });
 </script>
 <script>
