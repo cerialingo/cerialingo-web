@@ -320,17 +320,43 @@
     doc.line(20, 42, 190, 42);
 
     // Isi Data Pendaftar
+   // Isi Data Pendaftar (Sejajar Rapi)
     doc.setFontSize(11);
     let y = 55;
-    doc.text(`Tanggal Daftar : ${tglDaftar}`, 20, y); y += 12;
-    doc.text(`Nama Lengkap   : ${dataSiswa.nama}`, 20, y); y += 10;
-    doc.text(`Asal Sekolah   : ${dataSiswa.asal_sekolah}`, 20, y); y += 10;
-    doc.text(`Kelas          : ${dataSiswa.kelas}`, 20, y); y += 10;
-    doc.text(`No. WA/Telepon : ${dataSiswa.telepon}`, 20, y); y += 10;
-    
-    // Alamat (dibungkus agar rapi jika panjang)
-    const alamatLines = doc.splitTextToSize(`Alamat         : ${dataSiswa.alamat}`, 160);
-    doc.text(alamatLines, 20, y);
+    const labelX = 20;
+    const titikDuaX = 58;
+    const isiX = 62;
+
+    doc.text("Tanggal Daftar", labelX, y);
+    doc.text(":", titikDuaX, y);
+    doc.text(tglDaftar, isiX, y);
+    y += 12;
+
+    doc.text("Nama Lengkap", labelX, y);
+    doc.text(":", titikDuaX, y);
+    doc.text(dataSiswa.nama, isiX, y);
+    y += 10;
+
+    doc.text("Asal Sekolah", labelX, y);
+    doc.text(":", titikDuaX, y);
+    doc.text(dataSiswa.asal_sekolah, isiX, y);
+    y += 10;
+
+    doc.text("Kelas", labelX, y);
+    doc.text(":", titikDuaX, y);
+    doc.text(dataSiswa.kelas, isiX, y);
+    y += 10;
+
+    doc.text("No. WA/Telepon", labelX, y);
+    doc.text(":", titikDuaX, y);
+    doc.text(dataSiswa.telepon, isiX, y);
+    y += 10;
+
+    // Alamat (dibungkus agar tetap lurus jika lebih dari 1 baris)
+    doc.text("Alamat", labelX, y);
+    doc.text(":", titikDuaX, y);
+    const alamatLines = doc.splitTextToSize(dataSiswa.alamat, 125);
+    doc.text(alamatLines, isiX, y);
     y += (alamatLines.length * 7) + 15;
 
     // Catatan penutup
