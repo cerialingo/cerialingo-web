@@ -124,6 +124,19 @@
               <label for="nama" class="form-label">Nama Lengkap</label>
               <input type="text" class="form-control" id="nama" name="Nama Lengkap" required />
             </div>
+            <div class="mb-3">
+              <label for="jenis_kelamin" class="form-label">Jenis Kelamin</label>
+              <select class="form-select" id="jenis_kelamin" name="Jenis Kelamin" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="nama_ortu" class="form-label">Nama Orang Tua / Wali</label>
+              <input type="text" class="form-control" id="nama_ortu" name="Nama Orang Tua" required />
+            </div>
 
             <div class="mb-3">
               <label for="alamat" class="form-label">Alamat</label>
@@ -281,8 +294,10 @@
     btn.disabled = true;
     btn.innerText = "Memproses...";
 
-    const dataSiswa = {
+   const dataSiswa = {
       nama: document.getElementById("nama").value,
+      jenis_kelamin: document.getElementById("jenis_kelamin").value,
+      nama_ortu: document.getElementById("nama_ortu").value,
       alamat: document.getElementById("alamat").value,
       telepon: document.getElementById("telepon").value,
       asal_sekolah: document.getElementById("asal_sekolah").value,
@@ -319,13 +334,12 @@
     // Garis pemisah
     doc.line(20, 42, 190, 42);
 
-    // Isi Data Pendaftar
-   // Isi Data Pendaftar (Sejajar Rapi)
+    // Isi Data Pendaftar (Sejajar Rapi)
     doc.setFontSize(11);
     let y = 55;
     const labelX = 20;
-    const titikDuaX = 58;
-    const isiX = 62;
+    const titikDuaX = 62;
+    const isiX = 66;
 
     doc.text("Tanggal Daftar", labelX, y);
     doc.text(":", titikDuaX, y);
@@ -335,6 +349,16 @@
     doc.text("Nama Lengkap", labelX, y);
     doc.text(":", titikDuaX, y);
     doc.text(dataSiswa.nama, isiX, y);
+    y += 10;
+
+    doc.text("Jenis Kelamin", labelX, y);
+    doc.text(":", titikDuaX, y);
+    doc.text(dataSiswa.jenis_kelamin, isiX, y);
+    y += 10;
+
+    doc.text("Nama Orang Tua", labelX, y);
+    doc.text(":", titikDuaX, y);
+    doc.text(dataSiswa.nama_ortu, isiX, y);
     y += 10;
 
     doc.text("Asal Sekolah", labelX, y);
@@ -355,7 +379,7 @@
     // Alamat (dibungkus agar tetap lurus jika lebih dari 1 baris)
     doc.text("Alamat", labelX, y);
     doc.text(":", titikDuaX, y);
-    const alamatLines = doc.splitTextToSize(dataSiswa.alamat, 125);
+    const alamatLines = doc.splitTextToSize(dataSiswa.alamat, 120);
     doc.text(alamatLines, isiX, y);
     y += (alamatLines.length * 7) + 15;
 
@@ -370,8 +394,10 @@
     doc.save(namaFile);
 
     // 3. Siapkan & Buka WhatsApp
-    const pesanWa = `Halo Kak, saya ingin mendaftar di CeriaLingo.%0A%0A` +
+    const pesanWa = `Halo Kak, saya sudah melakukan mendaftar di CeriaLingo.%0A%0A` +
                     `Nama Lengkap: ${encodeURIComponent(dataSiswa.nama)}%0A` +
+                    `Jenis Kelamin: ${encodeURIComponent(dataSiswa.jenis_kelamin)}%0A` +
+                    `Nama Orang Tua: ${encodeURIComponent(dataSiswa.nama_ortu)}%0A` +
                     `Alamat: ${encodeURIComponent(dataSiswa.alamat)}%0A` +
                     `No. WA/Telepon: ${encodeURIComponent(dataSiswa.telepon)}%0A` +
                     `Asal Sekolah: ${encodeURIComponent(dataSiswa.asal_sekolah)}%0A` +
