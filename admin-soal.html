@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CBT - CeriaLingo Academy</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body { background-color: #f4f6f9; }
+    .card-custom {
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="logo.png" alt="Logo" width="30" height="30" class="me-2" onerror="this.style.display='none'">
+        <span class="h5 mb-0 text-warning fw-bold">CeriaLingo Admin CBT</span>
+      </a>
+      <div>
+        <button id="btnLogout" class="btn btn-outline-warning btn-sm d-none me-2" onclick="logoutAdmin()">
+          <i class="fas fa-sign-out-alt me-1"></i> Keluar
+        </button>
+        <a href="index.html" class="btn btn-outline-light btn-sm">
+          <i class="fas fa-home me-1"></i> Web
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+
+    <!-- ===== LAYAR LOGIN ADMIN ===== -->
+    <div id="loginBox" class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card-custom text-center">
+          <i class="fas fa-user-shield fa-3x text-primary mb-3"></i>
+          <h4 class="fw-bold mb-1">Login Admin / Operator</h4>
+          <p class="text-muted small mb-4">Masukkan password Admin untuk mengelola akun siswa, bank soal, dan jadwal.</p>
+          <form id="formLoginAdmin">
+            <div class="mb-3 text-start">
+              <label class="form-label fw-semibold">Password Admin</label>
+              <input type="password" id="inputAdminPass" class="form-control" placeholder="Masukkan password..." required />
+            </div>
+            <button type="submit" id="btnLoginAdmin" class="btn btn-primary w-100">
+              <i class="fas fa-lock-open me-1"></i> Masuk
+            </button>
+          </form>
+          <div id="statusLoginAdmin" class="mt-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DASHBOARD ADMIN (TERSEMBUNYI SEBELUM LOGIN) ===== -->
+    <div id="dashboardBox" class="d-none">
+      <div class="row">
+
+        <!-- 1. Upload Akun Siswa -->
+        <div class="col-lg-6">
+          <div class="card-custom">
+            <h5 class="fw-bold mb-1"><i class="fas fa-users text-primary me-2"></i>1. Upload Akun Siswa (.xlsx)</h5>
+            <p class="text-muted small mb-3">Kolom Excel baris 1: <code>username</code> | <code>password</code> | <code>nama_lengkap</code> | <code>kelas</code></p>
+            <form id="formUploadSiswa">
+              <input type="file" id="fileSiswa" class="form-control mb-3" accept=".xlsx, .xls" required />
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-cloud-upload-alt me-1"></i> Upload Akun Siswa
+              </button>
+            </form>
+            <div id="statusSiswa" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- 2. Upload Bank Soal -->
+        <div class="col-lg-6">
+          <div class="card-custom">
+            <h5 class="fw-bold mb-1"><i class="fas fa-file-excel text-success me-2"></i>2. Upload Bank Soal (.xlsx)</h5>
+            <p class="text-muted small mb-3">Kolom Excel: <code>kategori</code> | <code>pertanyaan</code> | <code>opsi_a</code> | <code>opsi_b</code> | <code>opsi_c</code> | <code>opsi_d</code> | <code>kunci</code></p>
+            <form id="formUploadSoal">
+              <input type="file" id="fileSoal" class="form-control mb-3" accept=".xlsx, .xls" required />
+              <button type="submit" class="btn btn-success w-100">
+                <i class="fas fa-cloud-upload-alt me-1"></i> Upload Bank Soal
+              </button>
+            </form>
+            <div id="statusSoal" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- 3. Atur Jadwal Ujian (WIB) -->
+        <div class="col-lg-6">
+          <div class="card-custom">
+            <h5 class="fw-bold mb-1"><i class="fas fa-clock text-warning me-2"></i>3. Atur Jadwal Ujian (WIB)</h5>
+            <p class="text-muted small mb-3">Batasi kapan soal hanya boleh diakses siswa. Nama kategori harus sama persis dengan di Excel soal.</p>
+            <form id="formJadwal">
+              <div class="mb-2">
+                <label class="form-label small fw-semibold mb-1">Kategori / Mapel</label>
+                <input type="text" id="jadwalKategori" class="form-control" placeholder="Contoh: SD" required />
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold mb-1">Waktu Mulai (WIB)</label>
+                <input type="datetime-local" id="jadwalMulai" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1">Waktu Selesai (WIB)</label>
+                <input type="datetime-local" id="jadwalSelesai" class="form-control" required />
+              </div>
+              <button type="submit" class="btn btn-warning w-100 fw-semibold">
+                <i class="fas fa-save me-1"></i> Simpan Jadwal
+              </button>
+            </form>
+            <div id="statusJadwal" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- 4. Reset Login / Ganti Password Siswa -->
+        <div class="col-lg-6">
+          <div class="card-custom">
+            <h5 class="fw-bold mb-1"><i class="fas fa-key text-danger me-2"></i>4. Reset Login / Ganti Password Siswa</h5>
+            <p class="text-muted small mb-3">Gunakan jika HP siswa error di tengah ujian atau ingin mengganti password setelah tes selesai.</p>
+            <form id="formResetSiswa">
+              <div class="mb-2">
+                <label class="form-label small fw-semibold mb-1">Username Siswa</label>
+                <input type="text" id="resetUsername" class="form-control" placeholder="Contoh: budi01" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1">Password Baru (Opsional)</label>
+                <input type="text" id="resetPassBaru" class="form-control" placeholder="Kosongkan jika hanya reset login" />
+              </div>
+              <button type="submit" class="btn btn-danger w-100">
+                <i class="fas fa-rotate me-1"></i> Reset Akun Siswa
+              </button>
+            </form>
+            <div id="statusReset" class="mt-3"></div>
+          </div>
+        </div>
+
+        <!-- 5. Download Rekap Nilai & Pendaftaran -->
+        <div class="col-12">
+          <div class="card-custom d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <h5 class="fw-bold mb-1"><i class="fas fa-download text-info me-2"></i>5. Download Rekap Data</h5>
+              <p class="text-muted small mb-0">Unduh hasil ujian siswa atau data pendaftaran dalam format Excel (.xlsx).</p>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+              <button onclick="downloadNilai()" class="btn btn-success">
+                <i class="fas fa-file-excel me-1"></i> Rekap Nilai CBT
+              </button>
+              <a href="https://omahbelajar.pythonanywhere.com/export-excel" class="btn btn-outline-primary">
+                <i class="fas fa-users me-1"></i> Data Pendaftaran
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const API_BASE = "https://omahbelajar.pythonanywhere.com";
+    let ADMIN_PASS = "";
+
+    function alertBox(tipe, pesan) {
+      return `<div class="alert alert-${tipe} mb-0 py-2 small">${pesan}</div>`;
+    }
+
+    function formatDatetimeToWIB(val) {
+      // Ubah "2026-12-26T08:00" menjadi "2026-12-26 08:00:00"
+      return val.replace("T", " ") + ":00";
+    }
+
+    // 1. Login Admin
+    document.getElementById("formLoginAdmin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("inputAdminPass").value;
+      const status = document.getElementById("statusLoginAdmin");
+      status.innerHTML = "";
+
+      try {
+        const res = await fetch(`${API_BASE}/login-admin`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password: pass })
+        });
+        const data = await res.json();
+        if (res.ok && data.status === "sukses") {
+          ADMIN_PASS = pass;
+          document.getElementById("loginBox").classList.add("d-none");
+          document.getElementById("dashboardBox").classList.remove("d-none");
+          document.getElementById("btnLogout").classList.remove("d-none");
+        } else {
+          status.innerHTML = alertBox("danger", data.pesan || "Password salah!");
+        }
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
+      }
+    });
+
+    function logoutAdmin() {
+      ADMIN_PASS = "";
+      document.getElementById("inputAdminPass").value = "";
+      document.getElementById("dashboardBox").classList.add("d-none");
+      document.getElementById("btnLogout").classList.add("d-none");
+      document.getElementById("loginBox").classList.remove("d-none");
+    }
+
+    // 2. Upload Siswa
+    document.getElementById("formUploadSiswa").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById("fileSiswa");
+      const status = document.getElementById("statusSiswa");
+      const fd = new FormData();
+      fd.append("admin_password", ADMIN_PASS);
+      fd.append("file", fileInput.files[0]);
+
+      status.innerHTML = alertBox("secondary", "Mengunggah...");
+      try {
+        const res = await fetch(`${API_BASE}/upload-siswa`, { method: "POST", body: fd });
+        const data = await res.json();
+        if (res.ok) {
+          status.innerHTML = alertBox("success", data.pesan);
+          fileInput.value = "";
+        } else {
+          status.innerHTML = alertBox("danger", data.pesan);
+        }
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
+      }
+    });
+
+    // 3. Upload Soal
+    document.getElementById("formUploadSoal").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById("fileSoal");
+      const status = document.getElementById("statusSoal");
+      const fd = new FormData();
+      fd.append("admin_password", ADMIN_PASS);
+      fd.append("file", fileInput.files[0]);
+
+      status.innerHTML = alertBox("secondary", "Mengunggah...");
+      try {
+        const res = await fetch(`${API_BASE}/upload-soal`, { method: "POST", body: fd });
+        const data = await res.json();
+        if (res.ok) {
+          status.innerHTML = alertBox("success", data.pesan);
+          fileInput.value = "";
+        } else {
+          status.innerHTML = alertBox("danger", data.pesan);
+        }
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
+      }
+    });
+
+    // 4. Set Jadwal
+    document.getElementById("formJadwal").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("statusJadwal");
+      const payload = {
+        admin_password: ADMIN_PASS,
+        kategori: document.getElementById("jadwalKategori").value.trim(),
+        waktu_mulai: formatDatetimeToWIB(document.getElementById("jadwalMulai").value),
+        waktu_selesai: formatDatetimeToWIB(document.getElementById("jadwalSelesai").value)
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/set-jadwal`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        status.innerHTML = alertBox(res.ok ? "success" : "danger", data.pesan);
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
+      }
+    });
+
+    // 5. Reset Siswa
+    document.getElementById("formResetSiswa").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("statusReset");
+      const payload = {
+        admin_password: ADMIN_PASS,
+        username: document.getElementById("resetUsername").value.trim(),
+        password_baru: document.getElementById("resetPassBaru").value.trim()
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/reset-siswa`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok) {
+          status.innerHTML = alertBox("success", data.pesan);
+          document.getElementById("resetUsername").value = "";
+          document.getElementById("resetPassBaru").value = "";
+        } else {
+          status.innerHTML = alertBox("danger", data.pesan);
+        }
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
+      }
+    });
+
+    // 6. Download Rekap Nilai
+    function downloadNilai() {
+      window.location.href = `${API_BASE}/export-nilai?admin_password=${encodeURIComponent(ADMIN_PASS)}`;
+    }
+  </script>
+</body>
+</html>
