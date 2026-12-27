@@ -157,7 +157,7 @@
               <p class="text-muted small mb-0">Unduh hasil ujian siswa atau data pendaftaran dalam format Excel (.xlsx).</p>
             </div>
             <div class="d-flex gap-2 flex-wrap">
-              <button onclick="downloadNilai()" class="btn btn-success">
+              <button type="button" onclick="downloadNilai()" class="btn btn-success">
                 <i class="fas fa-file-excel me-1"></i> Rekap Nilai CBT
               </button>
               <a href="https://omahbelajar.pythonanywhere.com/export-excel" class="btn btn-outline-primary">
@@ -167,17 +167,119 @@
           </div>
         </div>
 
+        <!-- 6. Kelola Bank Soal (Lihat, Edit, Hapus) -->
+        <div class="col-12">
+          <div class="card-custom">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold mb-1"><i class="fas fa-pen-to-square text-primary me-2"></i>6. Kelola Bank Soal</h5>
+                <p class="text-muted small mb-0">Pilih kategori untuk melihat, mengedit, atau menghapus soal secara langsung.</p>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <select id="pilihKategoriKelola" class="form-select form-select-sm" style="width: 180px;">
+                  <option value="">-- Pilih Kategori --</option>
+                </select>
+                <button type="button" onclick="muatDaftarSoal()" class="btn btn-primary btn-sm">
+                  <i class="fas fa-search me-1"></i> Tampilkan
+                </button>
+                <button type="button" onclick="hapusSatuKategori()" class="btn btn-outline-danger btn-sm">
+                  <i class="fas fa-trash me-1"></i> Hapus Kategori
+                </button>
+              </div>
+            </div>
+            <div id="statusKelolaSoal" class="mb-2"></div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle small mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th style="width: 45px;" class="text-center">No</th>
+                    <th>Pertanyaan &amp; Opsi</th>
+                    <th style="width: 70px;" class="text-center">Kunci</th>
+                    <th style="width: 140px;" class="text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelDaftarSoal">
+                  <tr><td colspan="4" class="text-center text-muted py-3">Pilih kategori lalu klik Tampilkan.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
 
   </div>
 
+  <!-- Modal Edit Soal -->
+  <div class="modal fade" id="modalEditSoal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Edit Soal</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="formEditSoal">
+          <div class="modal-body">
+            <input type="hidden" id="editSoalId" />
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Pertanyaan</label>
+              <textarea id="editPertanyaan" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Opsi A</label>
+                <input type="text" id="editOpsiA" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Opsi B</label>
+                <input type="text" id="editOpsiB" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Opsi C</label>
+                <input type="text" id="editOpsiC" class="form-control" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Opsi D</label>
+                <input type="text" id="editOpsiD" class="form-control" required />
+              </div>
+            </div>
+            <div>
+              <label class="form-label fw-semibold small">Kunci Jawaban</label>
+              <select id="editKunci" class="form-select" required>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (wajib untuk modal popup) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+
   <script>
     const API_BASE = "https://omahbelajar.pythonanywhere.com";
     let ADMIN_PASS = "";
+    let CACHE_SOAL = [];
+    let modalEditInstance = null;
 
     function alertBox(tipe, pesan) {
       return `<div class="alert alert-${tipe} mb-0 py-2 small">${pesan}</div>`;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
     }
 
     function formatDatetimeToWIB(val) {
@@ -204,6 +306,7 @@
           document.getElementById("loginBox").classList.add("d-none");
           document.getElementById("dashboardBox").classList.remove("d-none");
           document.getElementById("btnLogout").classList.remove("d-none");
+          muatOpsiKategori();
         } else {
           status.innerHTML = alertBox("danger", data.pesan || "Password salah!");
         }
@@ -214,6 +317,7 @@
 
     function logoutAdmin() {
       ADMIN_PASS = "";
+      CACHE_SOAL = [];
       document.getElementById("inputAdminPass").value = "";
       document.getElementById("dashboardBox").classList.add("d-none");
       document.getElementById("btnLogout").classList.add("d-none");
@@ -260,6 +364,7 @@
         if (res.ok) {
           status.innerHTML = alertBox("success", data.pesan);
           fileInput.value = "";
+          muatOpsiKategori();
         } else {
           status.innerHTML = alertBox("danger", data.pesan);
         }
@@ -325,7 +430,8 @@
     function downloadNilai() {
       window.location.href = `${API_BASE}/export-nilai?admin_password=${encodeURIComponent(ADMIN_PASS)}`;
     }
-    // Download Template Excel Akun Siswa
+
+    // 7. Download Template Excel Akun Siswa
     function downloadTemplateSiswa() {
       const data = [
         ["username", "password", "nama_lengkap", "kelas"],
@@ -338,7 +444,7 @@
       XLSX.writeFile(wb, "template_akun_siswa.xlsx");
     }
 
-    // Download Template Excel Bank Soal
+    // 8. Download Template Excel Bank Soal
     function downloadTemplateSoal() {
       const data = [
         ["kategori", "pertanyaan", "opsi_a", "opsi_b", "opsi_c", "opsi_d", "kunci"],
@@ -349,6 +455,155 @@
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Bank Soal");
       XLSX.writeFile(wb, "template_bank_soal.xlsx");
+    }
+
+    // 9. Kelola Bank Soal (Lihat, Edit, Hapus)
+    async function muatOpsiKategori() {
+      const sel = document.getElementById("pilihKategoriKelola");
+      const nilaiLama = sel.value;
+      try {
+        const res = await fetch(`${API_BASE}/kategori-soal`);
+        const list = await res.json();
+        sel.innerHTML = `<option value="">-- Pilih Kategori --</option>`;
+        list.forEach(k => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = k;
+          sel.appendChild(opt);
+        });
+        if (list.includes(nilaiLama)) sel.value = nilaiLama;
+      } catch {}
+    }
+
+    async function muatDaftarSoal() {
+      const kat = document.getElementById("pilihKategoriKelola").value;
+      const tbody = document.getElementById("tabelDaftarSoal");
+      const status = document.getElementById("statusKelolaSoal");
+      status.innerHTML = "";
+
+      if (!kat) {
+        status.innerHTML = alertBox("warning", "Silakan pilih kategori terlebih dahulu.");
+        return;
+      }
+
+      tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Memuat soal...</td></tr>`;
+      try {
+        const res = await fetch(`${API_BASE}/admin/soal/${encodeURIComponent(kat)}?admin_password=${encodeURIComponent(ADMIN_PASS)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger py-3">${escapeHtml(data.pesan)}</td></tr>`;
+          return;
+        }
+        CACHE_SOAL = data;
+        if (data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Tidak ada soal di kategori ini.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = "";
+        data.forEach((s, i) => {
+          tbody.innerHTML += `
+            <tr>
+              <td class="text-center">${i + 1}</td>
+              <td>
+                <div class="fw-semibold mb-1">${escapeHtml(s.pertanyaan)}</div>
+                <div class="text-muted" style="font-size: 0.85em;">
+                  A. ${escapeHtml(s.opsi_a)} | B. ${escapeHtml(s.opsi_b)} | C. ${escapeHtml(s.opsi_c)} | D. ${escapeHtml(s.opsi_d)}
+                </div>
+              </td>
+              <td class="text-center fw-bold text-success">${escapeHtml(s.kunci)}</td>
+              <td class="text-center">
+                <button type="button" class="btn btn-warning btn-sm py-0 px-2 me-1" onclick="bukaModalEdit(${s.id})">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm py-0 px-2" onclick="hapusSatuSoal(${s.id})">Hapus</button>
+              </td>
+            </tr>
+          `;
+        });
+      } catch {
+        tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger py-3">Gagal terhubung ke server.</td></tr>`;
+      }
+    }
+
+    function bukaModalEdit(id) {
+      const soal = CACHE_SOAL.find(x => x.id === id);
+      if (!soal) return;
+      document.getElementById("editSoalId").value = soal.id;
+      document.getElementById("editPertanyaan").value = soal.pertanyaan;
+      document.getElementById("editOpsiA").value = soal.opsi_a;
+      document.getElementById("editOpsiB").value = soal.opsi_b;
+      document.getElementById("editOpsiC").value = soal.opsi_c;
+      document.getElementById("editOpsiD").value = soal.opsi_d;
+      document.getElementById("editKunci").value = soal.kunci;
+
+      if (!modalEditInstance) {
+        modalEditInstance = new bootstrap.Modal(document.getElementById("modalEditSoal"));
+      }
+      modalEditInstance.show();
+    }
+
+    document.getElementById("formEditSoal").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editSoalId").value;
+      const status = document.getElementById("statusKelolaSoal");
+      const payload = {
+        admin_password: ADMIN_PASS,
+        pertanyaan: document.getElementById("editPertanyaan").value,
+        opsi_a: document.getElementById("editOpsiA").value,
+        opsi_b: document.getElementById("editOpsiB").value,
+        opsi_c: document.getElementById("editOpsiC").value,
+        opsi_d: document.getElementById("editOpsiD").value,
+        kunci: document.getElementById("editKunci").value
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/soal/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        modalEditInstance.hide();
+        status.innerHTML = alertBox(res.ok ? "success" : "danger", data.pesan);
+        muatDaftarSoal();
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal menyimpan perubahan.");
+      }
+    });
+
+    async function hapusSatuSoal(id) {
+      if (!confirm("Yakin ingin menghapus soal ini?")) return;
+      const status = document.getElementById("statusKelolaSoal");
+      try {
+        const res = await fetch(`${API_BASE}/admin/soal/${id}?admin_password=${encodeURIComponent(ADMIN_PASS)}`, {
+          method: "DELETE"
+        });
+        const data = await res.json();
+        status.innerHTML = alertBox(res.ok ? "success" : "danger", data.pesan);
+        muatDaftarSoal();
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal menghapus soal.");
+      }
+    }
+
+    async function hapusSatuKategori() {
+      const kat = document.getElementById("pilihKategoriKelola").value;
+      const status = document.getElementById("statusKelolaSoal");
+      if (!kat) {
+        status.innerHTML = alertBox("warning", "Pilih kategori yang ingin dihapus terlebih dahulu.");
+        return;
+      }
+      if (!confirm(`Yakin ingin menghapus SEMUA soal di kategori "${kat}"? Tindakan ini tidak bisa dibatalkan.`)) return;
+      try {
+        const res = await fetch(`${API_BASE}/admin/hapus-kategori/${encodeURIComponent(kat)}?admin_password=${encodeURIComponent(ADMIN_PASS)}`, {
+          method: "DELETE"
+        });
+        const data = await res.json();
+        status.innerHTML = alertBox(res.ok ? "success" : "danger", data.pesan);
+        await muatOpsiKategori();
+        document.getElementById("tabelDaftarSoal").innerHTML = `<tr><td colspan="4" class="text-center text-muted py-3">Kategori sudah dihapus.</td></tr>`;
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal menghapus kategori.");
+      }
     }
   </script>
 </body>
