@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Latihan Soal CBT - CeriaLingo Academy</title>
+  <title>Ujian &amp; Latihan CBT - CeriaLingo Academy</title>
   <link rel="icon" href="logo.png" type="image/png" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
@@ -12,58 +12,113 @@
     .card-custom {
       background: #fff;
       border-radius: 12px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     }
-    .opsi-label {
-      display: block;
-      border: 1px solid #dee2e6;
-      border-radius: 8px;
-      padding: 10px 14px;
-      margin-bottom: 8px;
+    .opsi-btn {
+      text-align: left;
+      border: 2px solid #dee2e6;
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: #fff;
+      transition: all 0.15s ease;
+      width: 100%;
+      margin-bottom: 10px;
       cursor: pointer;
-      transition: all 0.2s;
     }
-    .opsi-label:hover { background-color: #f0f6ff; border-color: #0d6efd; }
-    input[type="radio"]:checked + span { font-weight: 600; color: #0d6efd; }
+    .opsi-btn:hover {
+      border-color: #0d6efd;
+      background: #f0f6ff;
+    }
+    .opsi-btn.selected {
+      border-color: #198754;
+      background: #e9f7ef;
+      font-weight: 600;
+    }
+    .media-soal-img {
+      max-width: 100%;
+      max-height: 320px;
+      border-radius: 10px;
+      border: 1px solid #dee2e6;
+      display: block;
+      margin: 0 auto 16px auto;
+      object-fit: contain;
+      background: #fafafa;
+    }
+    .grid-nomor {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .btn-nomor {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 1px solid #ced4da;
+      background: #f8f9fa;
+      color: #495057;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-nomor.terjawab {
+      background: #198754;
+      color: #fff;
+      border-color: #198754;
+    }
+    .btn-nomor.aktif {
+      background: #0d6efd;
+      color: #fff;
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+    }
+    .sticky-panel {
+      position: sticky;
+      top: 20px;
+    }
   </style>
 </head>
 <body>
 
-  <nav class="navbar navbar-dark bg-dark">
+  <nav class="navbar navbar-dark bg-primary">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center" href="index.html">
         <img src="logo.png" alt="Logo" width="30" height="30" class="me-2" onerror="this.style.display='none'">
-        <span class="h5 mb-0 text-warning fw-bold">CeriaLingo CBT</span>
+        <span class="h5 mb-0 fw-bold">CeriaLingo CBT</span>
       </a>
-      <a href="index.html" class="btn btn-outline-light btn-sm">
-        <i class="fas fa-home me-1"></i> Beranda
-      </a>
+      <div class="d-flex align-items-center gap-2">
+        <span id="infoSiswaNav" class="text-white small d-none d-sm-inline"></span>
+        <a href="index.html" class="btn btn-outline-light btn-sm">
+          <i class="fas fa-home me-1"></i> Beranda
+        </a>
+      </div>
     </div>
   </nav>
 
-  <div class="container py-5">
+  <div class="container py-4">
 
-    <!-- 1. LAYAR LOGIN SISWA -->
-    <div id="stepLogin" class="row justify-content-center">
+    <!-- ===== 1. LAYAR LOGIN SISWA ===== -->
+    <div id="boxLogin" class="row justify-content-center py-4">
       <div class="col-md-5">
-        <div class="card-custom">
-          <div class="text-center mb-4">
-            <i class="fas fa-graduation-cap fa-3x text-primary mb-2"></i>
-            <h4 class="fw-bold mb-1">Login Siswa</h4>
-            <p class="text-muted small mb-0">Masukkan username dan password dari tutor / admin.</p>
-          </div>
+        <div class="card-custom text-center">
+          <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+          <h4 class="fw-bold mb-1">Login Siswa CBT</h4>
+          <p class="text-muted small mb-4">Masukkan username dan password dari guru untuk mulai mengerjakan.</p>
           <form id="formLoginSiswa">
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Username</label>
-              <input type="text" id="usernameSiswa" class="form-control" placeholder="Contoh: budi01" required />
+            <div class="mb-3 text-start">
+              <label class="form-label fw-semibold small">Username</label>
+              <input type="text" id="inputUser" class="form-control" placeholder="Contoh: budi01" required />
             </div>
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Password</label>
-              <input type="password" id="passwordSiswa" class="form-control" placeholder="Masukkan password..." required />
+            <div class="mb-3 text-start">
+              <label class="form-label fw-semibold small">Password</label>
+              <input type="password" id="inputPass" class="form-control" placeholder="Masukkan password..." required />
             </div>
-            <button type="submit" id="btnLoginSiswa" class="btn btn-primary w-100 fw-semibold">
-              <i class="fas fa-right-to-bracket me-1"></i> Masuk
+            <button type="submit" id="btnLogin" class="btn btn-primary w-100 fw-semibold">
+              <i class="fas fa-sign-in-alt me-1"></i> Masuk
             </button>
           </form>
           <div id="statusLogin" class="mt-3"></div>
@@ -71,44 +126,114 @@
       </div>
     </div>
 
-    <!-- 2. LAYAR PILIH KATEGORI / MAPEL -->
-    <div id="stepKategori" class="row justify-content-center d-none">
+    <!-- ===== 2. LAYAR PILIH KATEGORI ===== -->
+    <div id="boxKategori" class="row justify-content-center py-4 d-none">
       <div class="col-md-6">
-        <div class="card-custom">
-          <h4 class="fw-bold mb-1">Halo, <span id="namaSiswaText" class="text-primary"></span>!</h4>
-          <p class="text-muted small mb-4">Kelas: <strong id="kelasSiswaText"></strong> • Pilih mata pelajaran / paket soal di bawah ini.</p>
-          <div id="daftarKategori" class="d-grid gap-2"></div>
+        <div class="card-custom text-center">
+          <h4 class="fw-bold mb-1">Selamat Datang, <span id="namaSiswaText" class="text-primary"></span>!</h4>
+          <p class="text-muted small mb-4" id="kelasSiswaText"></p>
+          <div class="mb-3 text-start">
+            <label class="form-label fw-semibold">Pilih Kategori / Tingkat Soal</label>
+            <select id="selectKategori" class="form-select form-select-lg">
+              <option value="">Memuat kategori...</option>
+            </select>
+          </div>
+          <button type="button" id="btnMulaiUjian" onclick="mulaiUjian()" class="btn btn-success btn-lg w-100 fw-semibold">
+            <i class="fas fa-play me-1"></i> Mulai Mengerjakan
+          </button>
           <div id="statusKategori" class="mt-3"></div>
         </div>
       </div>
     </div>
 
-    <!-- 3. LAYAR PENGERJAAN SOAL -->
-    <div id="stepSoal" class="row justify-content-center d-none">
-      <div class="col-lg-8">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h5 class="fw-bold mb-0"><i class="fas fa-list-check text-primary me-2"></i>Kategori: <span id="judulKategori"></span></h5>
-          <span class="badge bg-primary fs-6" id="infoJumlahSoal"></span>
+    <!-- ===== 3. LAYAR UJIAN (2 KOLOM: SOAL + LEMBAR JAWAB) ===== -->
+    <div id="boxUjian" class="d-none">
+      <div id="bannerLanjut" class="alert alert-info py-2 small d-none mb-3">
+        <i class="fas fa-rotate-right me-1"></i> Melanjutkan pekerjaan sebelumnya. Semua jawaban yang sudah kamu pilih tetap tersimpan aman.
+      </div>
+
+      <div class="row g-3">
+        <!-- KOLOM KIRI: AREA SOAL -->
+        <div class="col-lg-8">
+          <div class="card-custom">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+              <div>
+                <span class="badge bg-primary fs-6">Soal No. <span id="nomorAktif">1</span> / <span id="totalSoalText">0</span></span>
+                <span class="badge bg-light text-dark border ms-1" id="badgeKategori"></span>
+              </div>
+              <span id="statusAutoSave" class="small text-muted">
+                <i class="fas fa-cloud-check me-1"></i> Tersimpan
+              </span>
+            </div>
+
+            <!-- Media Gambar (muncul jika ada) -->
+            <div id="wadahGambar" class="d-none">
+              <img id="imgSoal" src="" alt="Gambar Soal" class="media-soal-img" />
+            </div>
+
+            <!-- Media Audio (muncul jika ada) -->
+            <div id="wadahAudio" class="d-none mb-3 text-center bg-light p-2 rounded border">
+              <div class="small text-muted mb-1"><i class="fas fa-headphones me-1"></i> Dengarkan audio berikut:</div>
+              <audio id="audioSoal" controls class="w-100" style="max-width: 420px;"></audio>
+            </div>
+
+            <!-- Teks Pertanyaan -->
+            <div id="teksPertanyaan" class="fs-5 fw-semibold mb-4" style="white-space: pre-line;"></div>
+
+            <!-- Daftar Opsi Jawaban -->
+            <div id="wadahOpsi"></div>
+
+            <!-- Navigasi Bawah -->
+            <div class="d-flex justify-content-between align-items-center pt-3 mt-3 border-top">
+              <button type="button" id="btnPrev" onclick="pindahSoal(INDEX_AKTIF - 1)" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-1"></i> Sebelumnya
+              </button>
+              <button type="button" id="btnNext" onclick="pindahSoal(INDEX_AKTIF + 1)" class="btn btn-primary">
+                Berikutnya <i class="fas fa-arrow-right ms-1"></i>
+              </button>
+              <button type="button" id="btnSelesaiInline" onclick="konfirmasiSubmit()" class="btn btn-success fw-semibold d-none">
+                <i class="fas fa-paper-plane me-1"></i> Kumpulkan
+              </button>
+            </div>
+          </div>
         </div>
-        <form id="formUjian">
-          <div id="containerSoal"></div>
-          <button type="submit" id="btnSelesai" class="btn btn-success btn-lg w-100 mt-3 fw-semibold">
-            <i class="fas fa-paper-plane me-2"></i> Selesai &amp; Kirim Jawaban
-          </button>
-        </form>
+
+        <!-- KOLOM KANAN: LEMBAR JAWAB / NAVIGASI NOMOR -->
+        <div class="col-lg-4">
+          <div class="card-custom sticky-panel">
+            <h6 class="fw-bold mb-1"><i class="fas fa-list-ol text-primary me-1"></i> Lembar Jawab</h6>
+            <p class="text-muted small mb-3">
+              Terjawab: <strong id="jmlTerjawab" class="text-success">0</strong> / <span id="jmlTotalPanel">0</span>
+            </p>
+
+            <div id="gridNomor" class="grid-nomor mb-3"></div>
+
+            <div class="d-flex flex-wrap gap-2 small text-muted mb-3">
+              <span><span class="badge bg-primary">&nbsp;</span> Aktif</span>
+              <span><span class="badge bg-success">&nbsp;</span> Dijawab</span>
+              <span><span class="badge bg-light text-dark border">&nbsp;</span> Belum</span>
+            </div>
+
+            <button type="button" onclick="konfirmasiSubmit()" class="btn btn-success w-100 fw-semibold">
+              <i class="fas fa-check-circle me-1"></i> Selesai &amp; Kumpulkan
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- 4. LAYAR HASIL SKOR -->
-    <div id="stepHasil" class="row justify-content-center d-none">
+    <!-- ===== 4. LAYAR HASIL NILAI ===== -->
+    <div id="boxHasil" class="row justify-content-center py-4 d-none">
       <div class="col-md-5">
         <div class="card-custom text-center">
-          <i class="fas fa-trophy fa-4x text-warning mb-3"></i>
-          <h3 class="fw-bold mb-1">Ujian Selesai!</h3>
-          <p class="text-muted mb-3">Terima kasih sudah mengerjakan, <strong id="hasilNama"></strong>.</p>
+          <i class="fas fa-trophy fa-3x text-warning mb-3"></i>
+          <h4 class="fw-bold mb-1">Ujian Selesai!</h4>
+          <p class="text-muted small mb-3">Jawabanmu sudah berhasil dikirim ke server.</p>
           <div class="display-3 fw-bold text-primary mb-2" id="hasilSkor">0</div>
-          <p class="mb-4">Jawaban benar: <strong id="hasilBenar">0</strong> dari <strong id="hasilTotal">0</strong> soal.</p>
-          <a href="index.html" class="btn btn-primary w-100">Kembali ke Beranda</a>
+          <p class="mb-4">Benar: <strong id="hasilBenar">0</strong> dari <strong id="hasilTotal">0</strong> soal</p>
+          <a href="latihan-soal.html" class="btn btn-primary w-100">
+            <i class="fas fa-redo me-1"></i> Kembali ke Halaman Login
+          </a>
         </div>
       </div>
     </div>
@@ -117,171 +242,280 @@
 
   <script>
     const API_BASE = "https://omahbelajar.pythonanywhere.com";
-    let SESSION_TOKEN = "";
-    let DATA_SISWA = null;
+    let TOKEN = "";
     let KATEGORI_AKTIF = "";
     let DAFTAR_SOAL = [];
+    let JAWABAN = {};
+    let INDEX_AKTIF = 0;
 
-    function showStep(id) {
-      ["stepLogin", "stepKategori", "stepSoal", "stepHasil"].forEach(s => {
-        document.getElementById(s).classList.add("d-none");
-      });
-      document.getElementById(id).classList.remove("d-none");
+    function alertBox(tipe, pesan) {
+      return `<div class="alert alert-${tipe} mb-0 py-2 small">${pesan}</div>`;
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text ?? "";
+      return div.innerHTML;
     }
 
     // 1. Login Siswa
     document.getElementById("formLoginSiswa").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const username = document.getElementById("inputUser").value.trim();
+      const password = document.getElementById("inputPass").value.trim();
       const status = document.getElementById("statusLogin");
-      const btn = document.getElementById("btnLoginSiswa");
-      status.innerHTML = "";
+      const btn = document.getElementById("btnLogin");
+
       btn.disabled = true;
+      status.innerHTML = alertBox("secondary", "Memeriksa akun...");
 
       try {
         const res = await fetch(`${API_BASE}/login-siswa`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            username: document.getElementById("usernameSiswa").value.trim(),
-            password: document.getElementById("passwordSiswa").value.trim()
-          })
+          body: JSON.stringify({ username, password })
         });
         const data = await res.json();
-
         if (res.ok && data.status === "sukses") {
-          SESSION_TOKEN = data.token;
-          DATA_SISWA = data.siswa;
-          document.getElementById("namaSiswaText").textContent = DATA_SISWA.nama_lengkap;
-          document.getElementById("kelasSiswaText").textContent = DATA_SISWA.kelas;
-          await muatKategori();
-          showStep("stepKategori");
+          TOKEN = data.token;
+          document.getElementById("namaSiswaText").textContent = data.siswa.nama_lengkap;
+          document.getElementById("kelasSiswaText").textContent = data.siswa.kelas;
+          const navInfo = document.getElementById("infoSiswaNav");
+          navInfo.textContent = `${data.siswa.nama_lengkap} (${data.siswa.kelas})`;
+          navInfo.classList.remove("d-none");
+
+          document.getElementById("boxLogin").classList.add("d-none");
+          document.getElementById("boxKategori").classList.remove("d-none");
+          muatKategori();
         } else {
-          status.innerHTML = `<div class="alert alert-danger mb-0 py-2 small">${data.pesan || "Login gagal."}</div>`;
+          status.innerHTML = alertBox("danger", data.pesan || "Login gagal.");
         }
       } catch {
-        status.innerHTML = `<div class="alert alert-danger mb-0 py-2 small">Gagal terhubung ke server.</div>`;
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
       } finally {
         btn.disabled = false;
       }
     });
 
-    // 2. Muat Kategori Soal
+    // 2. Muat Kategori dari Server
     async function muatKategori() {
-      const box = document.getElementById("daftarKategori");
-      const status = document.getElementById("statusKategori");
-      box.innerHTML = "";
-      status.innerHTML = "";
-
+      const sel = document.getElementById("selectKategori");
       try {
         const res = await fetch(`${API_BASE}/kategori-soal`);
         const list = await res.json();
-        if (list.length === 0) {
-          box.innerHTML = `<div class="alert alert-warning mb-0">Belum ada soal yang diunggah Admin.</div>`;
-          return;
-        }
-        list.forEach(kat => {
-          const btn = document.createElement("button");
-          btn.className = "btn btn-outline-primary py-2 fw-semibold";
-          btn.innerHTML = `<i class="fas fa-book-open me-2"></i> ${kat}`;
-          btn.onclick = () => mulaiUjian(kat);
-          box.appendChild(btn);
+        sel.innerHTML = `<option value="">-- Pilih Kategori --</option>`;
+        list.forEach(k => {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = k;
+          sel.appendChild(opt);
         });
       } catch {
-        status.innerHTML = `<div class="alert alert-danger mb-0 py-2 small">Gagal memuat kategori.</div>`;
+        sel.innerHTML = `<option value="">Gagal memuat kategori</option>`;
       }
     }
 
-    // 3. Ambil Soal (Cek Token + Cek Jadwal WIB + Acak)
-    async function mulaiUjian(kategori) {
+    // 3. Mulai Ujian
+    async function mulaiUjian() {
+      const kat = document.getElementById("selectKategori").value;
       const status = document.getElementById("statusKategori");
-      status.innerHTML = `<div class="text-muted small">Memeriksa jadwal & memuat soal...</div>`;
+      if (!kat) {
+        status.innerHTML = alertBox("warning", "Silakan pilih kategori terlebih dahulu.");
+        return;
+      }
 
+      status.innerHTML = alertBox("secondary", "Menyiapkan soal...");
       try {
-        const res = await fetch(`${API_BASE}/soal/${encodeURIComponent(kategori)}`, {
-          headers: { "X-Session-Token": SESSION_TOKEN }
+        const res = await fetch(`${API_BASE}/soal/${encodeURIComponent(kat)}`, {
+          headers: { "X-Session-Token": TOKEN }
         });
         const data = await res.json();
-
         if (!res.ok) {
-          status.innerHTML = `<div class="alert alert-danger mb-0 py-2 small">${data.pesan || "Tidak dapat membuka soal."}</div>`;
+          status.innerHTML = alertBox("danger", data.pesan || "Gagal memuat soal.");
           return;
         }
 
-        KATEGORI_AKTIF = kategori;
-        DAFTAR_SOAL = data;
-        document.getElementById("judulKategori").textContent = kategori;
-        document.getElementById("infoJumlahSoal").textContent = `${data.length} Soal`;
+        // Mendukung format baru ({soal, jawaban, dilanjutkan})
+        const soalList = Array.isArray(data) ? data : (data.soal || []);
+        if (soalList.length === 0) {
+          status.innerHTML = alertBox("warning", "Belum ada soal di kategori ini.");
+          return;
+        }
 
-        const container = document.getElementById("containerSoal");
-        container.innerHTML = "";
+        KATEGORI_AKTIF = kat;
+        DAFTAR_SOAL = soalList;
+        JAWABAN = data.jawaban || {};
+        INDEX_AKTIF = 0;
 
-        const huruf = ["A", "B", "C", "D"];
-        data.forEach((soal, idx) => {
-          const opsiHTML = soal.opsi.map((o, oIdx) => `
-            <label class="opsi-label">
-              <input type="radio" class="form-check-input me-2" name="soal_${soal.id}" value="${o.kode}" required />
-              <span><strong>${huruf[oIdx]}.</strong> ${o.teks}</span>
-            </label>
-          `).join("");
+        if (data.dilanjutkan) {
+          document.getElementById("bannerLanjut").classList.remove("d-none");
+        }
 
-          container.innerHTML += `
-            <div class="card-custom mb-3">
-              <p class="fw-semibold mb-3">${idx + 1}. ${soal.pertanyaan}</p>
-              ${opsiHTML}
-            </div>
-          `;
-        });
+        document.getElementById("badgeKategori").textContent = kat;
+        document.getElementById("totalSoalText").textContent = DAFTAR_SOAL.length;
+        document.getElementById("jmlTotalPanel").textContent = DAFTAR_SOAL.length;
 
-        showStep("stepSoal");
+        document.getElementById("boxKategori").classList.add("d-none");
+        document.getElementById("boxUjian").classList.remove("d-none");
+
+        tampilkanSoal(0);
       } catch {
-        status.innerHTML = `<div class="alert alert-danger mb-0 py-2 small">Gagal memuat soal.</div>`;
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
       }
     }
 
-    // 4. Kirim Jawaban
-    document.getElementById("formUjian").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!confirm("Yakin ingin mengumpulkan jawaban sekarang?")) return;
+    // 4. Tampilkan Soal ke Layar
+    function tampilkanSoal(index) {
+      INDEX_AKTIF = index;
+      const s = DAFTAR_SOAL[index];
 
-      const jawaban = {};
-      DAFTAR_SOAL.forEach(s => {
-        const dipilih = document.querySelector(`input[name="soal_${s.id}"]:checked`);
-        if (dipilih) jawaban[String(s.id)] = dipilih.value;
+      document.getElementById("nomorAktif").textContent = index + 1;
+      document.getElementById("teksPertanyaan").textContent = s.pertanyaan;
+
+      // Gambar
+      const wadahImg = document.getElementById("wadahGambar");
+      const imgEl = document.getElementById("imgSoal");
+      if (s.gambar && s.gambar.trim() !== "") {
+        imgEl.src = s.gambar.trim();
+        wadahImg.classList.remove("d-none");
+      } else {
+        imgEl.src = "";
+        wadahImg.classList.add("d-none");
+      }
+
+      // Audio
+      const wadahAudio = document.getElementById("wadahAudio");
+      const audioEl = document.getElementById("audioSoal");
+      if (s.audio && s.audio.trim() !== "") {
+        audioEl.src = s.audio.trim();
+        wadahAudio.classList.remove("d-none");
+      } else {
+        audioEl.pause();
+        audioEl.removeAttribute("src");
+        wadahAudio.classList.add("d-none");
+      }
+
+      // Opsi Jawaban
+      const wadahOpsi = document.getElementById("wadahOpsi");
+      wadahOpsi.innerHTML = "";
+      const jawabanAktif = JAWABAN[String(s.id)] || "";
+      const hurufTampil = ["A", "B", "C", "D"];
+
+      s.opsi.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opsi-btn" + (jawabanAktif === opt.kode ? " selected" : "");
+        btn.innerHTML = `<span class="badge bg-secondary me-2">${hurufTampil[i]}</span> ${escapeHtml(opt.teks)}`;
+        btn.onclick = () => pilihJawaban(s.id, opt.kode);
+        wadahOpsi.appendChild(btn);
       });
 
-      const btn = document.getElementById("btnSelesai");
-      btn.disabled = true;
-      btn.textContent = "Menghitung skor...";
+      // Tombol Navigasi Bawah
+      document.getElementById("btnPrev").disabled = (index === 0);
+      const isLast = (index === DAFTAR_SOAL.length - 1);
+      document.getElementById("btnNext").classList.toggle("d-none", isLast);
+      document.getElementById("btnSelesaiInline").classList.toggle("d-none", !isLast);
+
+      renderGridNomor();
+    }
+
+    function pindahSoal(index) {
+      if (index < 0 || index >= DAFTAR_SOAL.length) return;
+      tampilkanSoal(index);
+    }
+
+    // 5. Pilih Jawaban + Auto-Save ke Server
+    async function pilihJawaban(soalId, kode) {
+      JAWABAN[String(soalId)] = kode;
+      tampilkanSoal(INDEX_AKTIF);
+
+      const indikator = document.getElementById("statusAutoSave");
+      indikator.innerHTML = `<i class="fas fa-spinner fa-spin me-1"></i> Menyimpan...`;
+
+      try {
+        const res = await fetch(`${API_BASE}/simpan-jawaban`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Session-Token": TOKEN
+          },
+          body: JSON.stringify({
+            kategori: KATEGORI_AKTIF,
+            jawaban: JAWABAN
+          })
+        });
+        if (res.ok) {
+          indikator.innerHTML = `<i class="fas fa-check text-success me-1"></i> Tersimpan`;
+        } else {
+          indikator.innerHTML = `<i class="fas fa-exclamation-triangle text-warning me-1"></i> Gagal simpan`;
+        }
+      } catch {
+        indikator.innerHTML = `<i class="fas fa-wifi text-danger me-1"></i> Offline`;
+      }
+    }
+
+    // 6. Render Lembar Jawab (Panel Nomor Sebelah Kanan)
+    function renderGridNomor() {
+      const grid = document.getElementById("gridNomor");
+      grid.innerHTML = "";
+      let terjawabCount = 0;
+
+      DAFTAR_SOAL.forEach((s, i) => {
+        const sudahDijawab = Boolean(JAWABAN[String(s.id)]);
+        if (sudahDijawab) terjawabCount++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-nomor";
+        if (i === INDEX_AKTIF) {
+          btn.classList.add("aktif");
+        } else if (sudahDijawab) {
+          btn.classList.add("terjawab");
+        }
+        btn.textContent = i + 1;
+        btn.onclick = () => pindahSoal(i);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("jmlTerjawab").textContent = terjawabCount;
+    }
+
+    // 7. Submit Jawaban Akhir
+    async function konfirmasiSubmit() {
+      const terjawab = DAFTAR_SOAL.filter(s => Boolean(JAWABAN[String(s.id)])).length;
+      const belum = DAFTAR_SOAL.length - terjawab;
+      const pesan = belum > 0
+        ? `Masih ada ${belum} soal yang belum dijawab. Yakin ingin mengumpulkan sekarang?`
+        : "Semua soal sudah dijawab. Yakin ingin mengumpulkan sekarang?";
+
+      if (!confirm(pesan)) return;
 
       try {
         const res = await fetch(`${API_BASE}/submit-latihan`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "X-Session-Token": SESSION_TOKEN
+            "X-Session-Token": TOKEN
           },
           body: JSON.stringify({
             kategori: KATEGORI_AKTIF,
-            jawaban: jawaban
+            jawaban: JAWABAN
           })
         });
         const data = await res.json();
-
         if (res.ok && data.status === "sukses") {
-          document.getElementById("hasilNama").textContent = DATA_SISWA.nama_lengkap;
           document.getElementById("hasilSkor").textContent = data.skor;
           document.getElementById("hasilBenar").textContent = data.benar;
           document.getElementById("hasilTotal").textContent = data.total_soal;
-          showStep("stepHasil");
+          document.getElementById("boxUjian").classList.add("d-none");
+          document.getElementById("boxHasil").classList.remove("d-none");
         } else {
-          alert(data.pesan || "Gagal mengirim jawaban.");
-          btn.disabled = false;
+          alert(data.pesan || "Gagal mengumpulkan jawaban.");
         }
       } catch {
-        alert("Gagal terhubung ke server.");
-        btn.disabled = false;
+        alert("Gagal terhubung ke server. Pastikan koneksi internet aktif lalu coba lagi.");
       }
-    });
+    }
   </script>
 </body>
 </html>
