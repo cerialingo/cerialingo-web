@@ -17,6 +17,13 @@
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
       margin-bottom: 24px;
     }
+    .thumb-soal {
+      max-height: 60px;
+      border-radius: 6px;
+      border: 1px solid #dee2e6;
+      margin-top: 6px;
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -87,9 +94,12 @@
         <div class="col-lg-6">
           <div class="card-custom">
             <h5 class="fw-bold mb-1"><i class="fas fa-file-excel text-success me-2"></i>2. Upload Bank Soal (.xlsx)</h5>
-            <p class="text-muted small mb-3">Kolom Excel: <code>kategori</code> | <code>pertanyaan</code> | <code>opsi_a</code> | <code>opsi_b</code> | <code>opsi_c</code> | <code>opsi_d</code> | <code>kunci</code></p>
+            <p class="text-muted small mb-2">
+              Kolom wajib: <code>kategori</code> | <code>pertanyaan</code> | <code>opsi_a</code>–<code>opsi_d</code> | <code>kunci</code><br/>
+              Kolom opsional: <code>gambar</code> (URL) | <code>audio</code> (URL)
+            </p>
             <button type="button" onclick="downloadTemplateSoal()" class="btn btn-outline-success btn-sm mb-3">
-              <i class="fas fa-download me-1"></i> Download Template Soal (.xlsx)
+              <i class="fas fa-download me-1"></i> Download Template Soal 9 Kolom (.xlsx)
             </button>
             <form id="formUploadSoal">
               <input type="file" id="fileSoal" class="form-control mb-3" accept=".xlsx, .xls" required />
@@ -101,26 +111,33 @@
           </div>
         </div>
 
-        <!-- 3. Atur Jadwal Ujian (WIB) -->
+        <!-- 3. Atur Jadwal Ujian & Batas Soal (WIB) -->
         <div class="col-lg-6">
           <div class="card-custom">
-            <h5 class="fw-bold mb-1"><i class="fas fa-clock text-warning me-2"></i>3. Atur Jadwal Ujian (WIB)</h5>
-            <p class="text-muted small mb-3">Batasi kapan soal hanya boleh diakses siswa. Nama kategori harus sama persis dengan di Excel soal.</p>
+            <h5 class="fw-bold mb-1"><i class="fas fa-clock text-warning me-2"></i>3. Atur Jadwal &amp; Batas Soal (WIB)</h5>
+            <p class="text-muted small mb-3">Atur waktu akses dan berapa soal yang dibagikan ke siswa secara acak.</p>
             <form id="formJadwal">
               <div class="mb-2">
                 <label class="form-label small fw-semibold mb-1">Kategori / Mapel</label>
-                <input type="text" id="jadwalKategori" class="form-control" placeholder="Contoh: SD" required />
+                <input type="text" id="jadwalKategori" class="form-control" placeholder="Contoh: TK atau SD" required />
               </div>
-              <div class="mb-2">
-                <label class="form-label small fw-semibold mb-1">Waktu Mulai (WIB)</label>
-                <input type="datetime-local" id="jadwalMulai" class="form-control" required />
+              <div class="row g-2 mb-2">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold mb-1">Waktu Mulai (WIB)</label>
+                  <input type="datetime-local" id="jadwalMulai" class="form-control" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold mb-1">Waktu Selesai (WIB)</label>
+                  <input type="datetime-local" id="jadwalSelesai" class="form-control" required />
+                </div>
               </div>
               <div class="mb-3">
-                <label class="form-label small fw-semibold mb-1">Waktu Selesai (WIB)</label>
-                <input type="datetime-local" id="jadwalSelesai" class="form-control" required />
+                <label class="form-label small fw-semibold mb-1">Batas Jumlah Soal Dikerjakan (Opsional)</label>
+                <input type="number" id="jadwalJumlahSoal" class="form-control" min="0" value="0" placeholder="0 = semua soal" />
+                <div class="form-text small">Isi <code>0</code> jika semua soal di bank dikerjakan. Contoh: isi <code>20</code> agar dari 40 soal, siswa hanya mengerjakan 20 soal acak.</div>
               </div>
               <button type="submit" class="btn btn-warning w-100 fw-semibold">
-                <i class="fas fa-save me-1"></i> Simpan Jadwal
+                <i class="fas fa-save me-1"></i> Simpan Jadwal &amp; Batas Soal
               </button>
             </form>
             <div id="statusJadwal" class="mt-3"></div>
@@ -131,7 +148,7 @@
         <div class="col-lg-6">
           <div class="card-custom">
             <h5 class="fw-bold mb-1"><i class="fas fa-key text-danger me-2"></i>4. Reset Login / Ganti Password Siswa</h5>
-            <p class="text-muted small mb-3">Gunakan jika HP siswa error di tengah ujian atau ingin mengganti password setelah tes selesai.</p>
+            <p class="text-muted small mb-3">Gunakan jika HP siswa error. <strong>Jawaban sementara tetap tersimpan aman</strong> dan siswa tinggal melanjutkan.</p>
             <form id="formResetSiswa">
               <div class="mb-2">
                 <label class="form-label small fw-semibold mb-1">Username Siswa</label>
@@ -173,7 +190,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
                 <h5 class="fw-bold mb-1"><i class="fas fa-pen-to-square text-primary me-2"></i>6. Kelola Bank Soal</h5>
-                <p class="text-muted small mb-0">Pilih kategori untuk melihat, mengedit, atau menghapus soal secara langsung.</p>
+                <p class="text-muted small mb-0">Pilih kategori untuk melihat, mengedit (termasuk link gambar/audio), atau menghapus soal.</p>
               </div>
               <div class="d-flex gap-2 flex-wrap">
                 <select id="pilihKategoriKelola" class="form-select form-select-sm" style="width: 180px;">
@@ -193,7 +210,7 @@
                 <thead class="table-light">
                   <tr>
                     <th style="width: 45px;" class="text-center">No</th>
-                    <th>Pertanyaan &amp; Opsi</th>
+                    <th>Pertanyaan, Media &amp; Opsi</th>
                     <th style="width: 70px;" class="text-center">Kunci</th>
                     <th style="width: 140px;" class="text-center">Aksi</th>
                   </tr>
@@ -225,6 +242,16 @@
             <div class="mb-3">
               <label class="form-label fw-semibold small">Pertanyaan</label>
               <textarea id="editPertanyaan" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small"><i class="fas fa-image text-primary me-1"></i>Link Gambar (Opsional)</label>
+                <input type="text" id="editGambar" class="form-control" placeholder="https://.../media/kucing.png" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small"><i class="fas fa-volume-up text-success me-1"></i>Link Audio MP3 (Opsional)</label>
+                <input type="text" id="editAudio" class="form-control" placeholder="https://.../media/cat.mp3" />
+              </div>
             </div>
             <div class="row g-2 mb-3">
               <div class="col-md-6">
@@ -263,7 +290,7 @@
     </div>
   </div>
 
-  <!-- Bootstrap JS (wajib untuk modal popup) -->
+  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
@@ -283,7 +310,6 @@
     }
 
     function formatDatetimeToWIB(val) {
-      // Ubah "2026-12-26T08:00" menjadi "2026-12-26 08:00:00"
       return val.replace("T", " ") + ":00";
     }
 
@@ -373,7 +399,7 @@
       }
     });
 
-    // 4. Set Jadwal
+    // 4. Set Jadwal & Batas Jumlah Soal
     document.getElementById("formJadwal").addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = document.getElementById("statusJadwal");
@@ -381,7 +407,8 @@
         admin_password: ADMIN_PASS,
         kategori: document.getElementById("jadwalKategori").value.trim(),
         waktu_mulai: formatDatetimeToWIB(document.getElementById("jadwalMulai").value),
-        waktu_selesai: formatDatetimeToWIB(document.getElementById("jadwalSelesai").value)
+        waktu_selesai: formatDatetimeToWIB(document.getElementById("jadwalSelesai").value),
+        jumlah_soal: parseInt(document.getElementById("jadwalJumlahSoal").value || "0", 10)
       };
 
       try {
@@ -444,17 +471,18 @@
       XLSX.writeFile(wb, "template_akun_siswa.xlsx");
     }
 
-    // 8. Download Template Excel Bank Soal
+    // 8. Download Template Excel Bank Soal (9 Kolom: gambar & audio opsional)
     function downloadTemplateSoal() {
       const data = [
-        ["kategori", "pertanyaan", "opsi_a", "opsi_b", "opsi_c", "opsi_d", "kunci"],
-        ["SD", "What is the English word for 'Kucing'?", "Dog", "Cat", "Bird", "Fish", "B"],
-        ["SD", "Good morning means ...", "Selamat malam", "Selamat sore", "Selamat pagi", "Selamat tidur", "C"]
+        ["kategori", "pertanyaan", "opsi_a", "opsi_b", "opsi_c", "opsi_d", "kunci", "gambar", "audio"],
+        ["TK", "Hewan apakah pada gambar ini?", "Dog", "Cat", "Bird", "Fish", "B", "https://cerialingo.github.io/cerialingo-web/media/kucing.png", ""],
+        ["SD", "Dengarkan suara berikut, apa artinya?", "Selamat pagi", "Selamat malam", "Terima kasih", "Sampai jumpa", "A", "", "https://cerialingo.github.io/cerialingo-web/media/good_morning.mp3"],
+        ["SD", "What is the opposite of 'Big'?", "Tall", "Small", "Fast", "Long", "B", "", ""]
       ];
       const ws = XLSX.utils.aoa_to_sheet(data);
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, "Bank Soal");
-      XLSX.writeFile(wb, "template_bank_soal.xlsx");
+      XLSX.writeFile(wb, "template_bank_soal_media.xlsx");
     }
 
     // 9. Kelola Bank Soal (Lihat, Edit, Hapus)
@@ -502,11 +530,15 @@
 
         tbody.innerHTML = "";
         data.forEach((s, i) => {
+          const badges = [];
+          if (s.gambar) badges.push(`<span class="badge bg-primary-subtle text-primary border me-1"><i class="fas fa-image me-1"></i>Gambar</span>`);
+          if (s.audio) badges.push(`<span class="badge bg-success-subtle text-success border"><i class="fas fa-volume-up me-1"></i>Audio</span>`);
+
           tbody.innerHTML += `
             <tr>
               <td class="text-center">${i + 1}</td>
               <td>
-                <div class="fw-semibold mb-1">${escapeHtml(s.pertanyaan)}</div>
+                <div class="fw-semibold mb-1">${escapeHtml(s.pertanyaan)} ${badges.join("")}</div>
                 <div class="text-muted" style="font-size: 0.85em;">
                   A. ${escapeHtml(s.opsi_a)} | B. ${escapeHtml(s.opsi_b)} | C. ${escapeHtml(s.opsi_c)} | D. ${escapeHtml(s.opsi_d)}
                 </div>
@@ -529,6 +561,8 @@
       if (!soal) return;
       document.getElementById("editSoalId").value = soal.id;
       document.getElementById("editPertanyaan").value = soal.pertanyaan;
+      document.getElementById("editGambar").value = soal.gambar || "";
+      document.getElementById("editAudio").value = soal.audio || "";
       document.getElementById("editOpsiA").value = soal.opsi_a;
       document.getElementById("editOpsiB").value = soal.opsi_b;
       document.getElementById("editOpsiC").value = soal.opsi_c;
@@ -548,6 +582,8 @@
       const payload = {
         admin_password: ADMIN_PASS,
         pertanyaan: document.getElementById("editPertanyaan").value,
+        gambar: document.getElementById("editGambar").value.trim(),
+        audio: document.getElementById("editAudio").value.trim(),
         opsi_a: document.getElementById("editOpsiA").value,
         opsi_b: document.getElementById("editOpsiB").value,
         opsi_c: document.getElementById("editOpsiC").value,
