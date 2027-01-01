@@ -53,7 +53,7 @@
         <div class="card-custom text-center">
           <i class="fas fa-user-shield fa-3x text-primary mb-3"></i>
           <h4 class="fw-bold mb-1">Login Admin / Operator</h4>
-          <p class="text-muted small mb-4">Masukkan password Admin untuk mengelola akun siswa, bank soal, dan jadwal.</p>
+          <p class="text-muted small mb-4">Masukkan password Admin untuk mengelola akun siswa, bank soal, jadwal, dan rekap nilai.</p>
           <form id="formLoginAdmin">
             <div class="mb-3 text-start">
               <label class="form-label fw-semibold">Password Admin</label>
@@ -74,7 +74,7 @@
 
         <!-- 1. Upload Akun Siswa -->
         <div class="col-lg-6">
-          <div class="card-custom">
+          <div class="card-custom h-100">
             <h5 class="fw-bold mb-1"><i class="fas fa-users text-primary me-2"></i>1. Upload Akun Siswa (.xlsx)</h5>
             <p class="text-muted small mb-3">Kolom Excel baris 1: <code>username</code> | <code>password</code> | <code>nama_lengkap</code> | <code>kelas</code></p>
             <button type="button" onclick="downloadTemplateSiswa()" class="btn btn-outline-primary btn-sm mb-3">
@@ -92,7 +92,7 @@
 
         <!-- 2. Upload Bank Soal -->
         <div class="col-lg-6">
-          <div class="card-custom">
+          <div class="card-custom h-100">
             <h5 class="fw-bold mb-1"><i class="fas fa-file-excel text-success me-2"></i>2. Upload Bank Soal (.xlsx)</h5>
             <p class="text-muted small mb-2">
               Kolom wajib: <code>kategori</code> | <code>pertanyaan</code> | <code>opsi_a</code>–<code>opsi_d</code> | <code>kunci</code><br/>
@@ -112,8 +112,8 @@
         </div>
 
         <!-- 3. Atur Jadwal Ujian & Batas Soal (WIB) -->
-        <div class="col-lg-6">
-          <div class="card-custom">
+        <div class="col-lg-6 mt-4">
+          <div class="card-custom h-100">
             <h5 class="fw-bold mb-1"><i class="fas fa-clock text-warning me-2"></i>3. Atur Jadwal &amp; Batas Soal (WIB)</h5>
             <p class="text-muted small mb-3">Atur waktu akses dan berapa soal yang dibagikan ke siswa secara acak.</p>
             <form id="formJadwal">
@@ -134,7 +134,7 @@
               <div class="mb-3">
                 <label class="form-label small fw-semibold mb-1">Batas Jumlah Soal Dikerjakan (Opsional)</label>
                 <input type="number" id="jadwalJumlahSoal" class="form-control" min="0" value="0" placeholder="0 = semua soal" />
-                <div class="form-text small">Isi <code>0</code> jika semua soal di bank dikerjakan. Contoh: isi <code>20</code> agar dari 40 soal, siswa hanya mengerjakan 20 soal acak.</div>
+                <div class="form-text small">Isi <code>0</code> jika semua soal di bank dikerjakan.</div>
               </div>
               <button type="submit" class="btn btn-warning w-100 fw-semibold">
                 <i class="fas fa-save me-1"></i> Simpan Jadwal &amp; Batas Soal
@@ -144,9 +144,9 @@
           </div>
         </div>
 
-        <!-- 4. Reset Login / Ganti Password Siswa -->
-        <div class="col-lg-6">
-          <div class="card-custom">
+        <!-- 4. Reset Login / Ganti Password Siswa Manual -->
+        <div class="col-lg-6 mt-4">
+          <div class="card-custom h-100">
             <h5 class="fw-bold mb-1"><i class="fas fa-key text-danger me-2"></i>4. Reset Login / Ganti Password Siswa</h5>
             <p class="text-muted small mb-3">Gunakan jika HP siswa error. <strong>Jawaban sementara tetap tersimpan aman</strong> dan siswa tinggal melanjutkan.</p>
             <form id="formResetSiswa">
@@ -166,30 +166,110 @@
           </div>
         </div>
 
-        <!-- 5. Download Rekap Nilai & Pendaftaran -->
-        <div class="col-12">
-          <div class="card-custom d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <div>
-              <h5 class="fw-bold mb-1"><i class="fas fa-download text-info me-2"></i>5. Download Rekap Data</h5>
-              <p class="text-muted small mb-0">Unduh hasil ujian siswa atau data pendaftaran dalam format Excel (.xlsx).</p>
+        <!-- 5. Manajemen Akun Siswa (CRUD: Tambah, Edit, Reset, Hapus) -->
+        <div class="col-12 mt-4">
+          <div class="card-custom">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold mb-1"><i class="fas fa-user-gear text-primary me-2"></i>5. Daftar &amp; Kelola Akun Siswa</h5>
+                <p class="text-muted small mb-0">Tambah, edit, reset login, atau hapus akun siswa secara langsung tanpa perlu Excel.</p>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" onclick="muatAkunSiswa()" class="btn btn-outline-secondary btn-sm">
+                  <i class="fas fa-rotate me-1"></i> Refresh
+                </button>
+                <button type="button" onclick="bukaModalSiswa()" class="btn btn-primary btn-sm">
+                  <i class="fas fa-user-plus me-1"></i> Tambah Siswa
+                </button>
+              </div>
             </div>
-            <div class="d-flex gap-2 flex-wrap">
-              <button type="button" onclick="downloadNilai()" class="btn btn-success">
-                <i class="fas fa-file-excel me-1"></i> Rekap Nilai CBT
-              </button>
-              <a href="https://omahbelajar.pythonanywhere.com/export-excel" class="btn btn-outline-primary">
-                <i class="fas fa-users me-1"></i> Data Pendaftaran
-              </a>
+            <div id="statusKelolaSiswa" class="mb-2"></div>
+            <div class="table-responsive" style="max-height: 360px; overflow-y: auto;">
+              <table class="table table-bordered table-hover align-middle small mb-0">
+                <thead class="table-light sticky-top">
+                  <tr>
+                    <th class="text-center" style="width: 45px;">No</th>
+                    <th>Username</th>
+                    <th>Nama Lengkap</th>
+                    <th>Kelas</th>
+                    <th class="text-center" style="width: 110px;">Status</th>
+                    <th class="text-center" style="width: 140px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelAkunSiswa">
+                  <tr><td colspan="6" class="text-center text-muted py-3">Memuat daftar akun siswa...</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <!-- 6. Kelola Bank Soal (Lihat, Edit, Hapus) -->
+        <!-- 6. Filter, Pratinjau & Download Rekap Nilai -->
         <div class="col-12">
           <div class="card-custom">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
-                <h5 class="fw-bold mb-1"><i class="fas fa-pen-to-square text-primary me-2"></i>6. Kelola Bank Soal</h5>
+                <h5 class="fw-bold mb-1"><i class="fas fa-chart-bar text-info me-2"></i>6. Rekap Nilai CBT &amp; Pendaftaran</h5>
+                <p class="text-muted small mb-0">Filter rentang tanggal untuk melihat pratinjau nilai sebelum diunduh ke Excel.</p>
+              </div>
+              <a href="https://omahbelajar.pythonanywhere.com/export-excel" class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-users me-1"></i> Data Pendaftaran (.xlsx)
+              </a>
+            </div>
+
+            <div class="row g-2 align-items-end mb-3">
+              <div class="col-md-3">
+                <label class="form-label small fw-semibold mb-1">Dari Tanggal</label>
+                <input type="date" id="filterTglMulai" class="form-control form-control-sm" />
+              </div>
+              <div class="col-md-3">
+                <label class="form-label small fw-semibold mb-1">Sampai Tanggal</label>
+                <input type="date" id="filterTglSelesai" class="form-control form-control-sm" />
+              </div>
+              <div class="col-md-2">
+                <label class="form-label small fw-semibold mb-1">Kategori</label>
+                <select id="filterKategoriNilai" class="form-select form-select-sm">
+                  <option value="">Semua</option>
+                </select>
+              </div>
+              <div class="col-md-4 d-flex gap-2">
+                <button type="button" onclick="muatRekapNilai()" class="btn btn-primary btn-sm flex-fill">
+                  <i class="fas fa-search me-1"></i> Tampilkan
+                </button>
+                <button type="button" onclick="downloadNilai()" class="btn btn-success btn-sm flex-fill">
+                  <i class="fas fa-file-excel me-1"></i> Download Excel
+                </button>
+              </div>
+            </div>
+
+            <div id="statusRekapNilai" class="mb-2"></div>
+            <div class="table-responsive" style="max-height: 360px; overflow-y: auto;">
+              <table class="table table-bordered table-hover align-middle small mb-0">
+                <thead class="table-light sticky-top">
+                  <tr>
+                    <th class="text-center" style="width: 45px;">No</th>
+                    <th>Waktu</th>
+                    <th>Nama Siswa</th>
+                    <th>Username</th>
+                    <th class="text-center">Kategori</th>
+                    <th class="text-center">Benar/Total</th>
+                    <th class="text-center">Skor</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelRekapNilai">
+                  <tr><td colspan="7" class="text-center text-muted py-3">Klik <strong>Tampilkan</strong> untuk melihat pratinjau nilai.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Kelola Bank Soal (Lihat, Edit, Hapus) -->
+        <div class="col-12">
+          <div class="card-custom">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold mb-1"><i class="fas fa-pen-to-square text-primary me-2"></i>7. Kelola Bank Soal</h5>
                 <p class="text-muted small mb-0">Pilih kategori untuk melihat, mengedit (termasuk link gambar/audio), atau menghapus soal.</p>
               </div>
               <div class="d-flex gap-2 flex-wrap">
@@ -226,6 +306,46 @@
       </div>
     </div>
 
+  </div>
+
+  <!-- Modal Tambah / Edit Akun Siswa -->
+  <div class="modal fade" id="modalSiswa" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white py-2">
+          <h6 class="modal-title fw-bold mb-0" id="judulModalSiswa">Tambah Akun Siswa</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="formCrudSiswa">
+          <div class="modal-body">
+            <input type="hidden" id="crudSiswaId" />
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Username *</label>
+              <input type="text" id="crudUsername" class="form-control" placeholder="Contoh: budi01" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Password <span id="hintPassword" class="text-muted fw-normal"></span></label>
+              <input type="text" id="crudPassword" class="form-control" placeholder="Masukkan password..." />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Nama Lengkap</label>
+              <input type="text" id="crudNama" class="form-control" placeholder="Boleh dikosongkan / diisi -" />
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Kelas / Tingkat</label>
+              <input type="text" id="crudKelas" class="form-control" placeholder="Contoh: SD Kelas 4" />
+            </div>
+            <div id="statusCrudSiswa" class="mt-2"></div>
+          </div>
+          <div class="modal-footer py-2">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" id="btnSimpanCrud" class="btn btn-success btn-sm fw-semibold">
+              <i class="fas fa-save me-1"></i> Simpan
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <!-- Modal Edit Soal -->
@@ -297,7 +417,9 @@
     const API_BASE = "https://omahbelajar.pythonanywhere.com";
     let ADMIN_PASS = "";
     let CACHE_SOAL = [];
+    let CACHE_SISWA = [];
     let modalEditInstance = null;
+    let modalSiswaObj = null;
 
     function alertBox(tipe, pesan) {
       return `<div class="alert alert-${tipe} mb-0 py-2 small">${pesan}</div>`;
@@ -333,6 +455,7 @@
           document.getElementById("dashboardBox").classList.remove("d-none");
           document.getElementById("btnLogout").classList.remove("d-none");
           muatOpsiKategori();
+          muatAkunSiswa();
         } else {
           status.innerHTML = alertBox("danger", data.pesan || "Password salah!");
         }
@@ -344,6 +467,7 @@
     function logoutAdmin() {
       ADMIN_PASS = "";
       CACHE_SOAL = [];
+      CACHE_SISWA = [];
       document.getElementById("inputAdminPass").value = "";
       document.getElementById("dashboardBox").classList.add("d-none");
       document.getElementById("btnLogout").classList.add("d-none");
@@ -366,6 +490,7 @@
         if (res.ok) {
           status.innerHTML = alertBox("success", data.pesan);
           fileInput.value = "";
+          muatAkunSiswa();
         } else {
           status.innerHTML = alertBox("danger", data.pesan);
         }
@@ -424,7 +549,7 @@
       }
     });
 
-    // 5. Reset Siswa
+    // 5. Reset Siswa (Manual)
     document.getElementById("formResetSiswa").addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = document.getElementById("statusReset");
@@ -445,6 +570,7 @@
           status.innerHTML = alertBox("success", data.pesan);
           document.getElementById("resetUsername").value = "";
           document.getElementById("resetPassBaru").value = "";
+          muatAkunSiswa();
         } else {
           status.innerHTML = alertBox("danger", data.pesan);
         }
@@ -453,17 +579,230 @@
       }
     });
 
-    // 6. Download Rekap Nilai
-    function downloadNilai() {
-      window.location.href = `${API_BASE}/export-nilai?admin_password=${encodeURIComponent(ADMIN_PASS)}`;
+    // 6. CRUD Akun Siswa
+    async function muatAkunSiswa() {
+      const tbody = document.getElementById("tabelAkunSiswa");
+      const status = document.getElementById("statusKelolaSiswa");
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">Memuat daftar akun siswa...</td></tr>`;
+      status.innerHTML = "";
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/akun-siswa?admin_password=${encodeURIComponent(ADMIN_PASS)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-3">${escapeHtml(data.pesan)}</td></tr>`;
+          return;
+        }
+        CACHE_SISWA = data;
+        if (data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">Belum ada akun siswa. Klik <strong>+ Tambah Siswa</strong> atau upload Excel.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = "";
+        data.forEach((s, i) => {
+          const badgeStatus = s.sedang_login == 1
+            ? `<span class="badge bg-warning text-dark">Sedang Login</span>`
+            : `<span class="badge bg-success-subtle text-success border">Siap / Offline</span>`;
+          tbody.innerHTML += `
+            <tr>
+              <td class="text-center">${i + 1}</td>
+              <td class="fw-semibold">${escapeHtml(s.username)}</td>
+              <td>${escapeHtml(s.nama_lengkap)}</td>
+              <td>${escapeHtml(s.kelas)}</td>
+              <td class="text-center">${badgeStatus}</td>
+              <td class="text-center text-nowrap">
+                <button type="button" class="btn btn-warning btn-sm py-0 px-2 me-1" title="Edit Akun" onclick="bukaModalSiswaById(${s.id})">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button type="button" class="btn btn-info btn-sm py-0 px-2 me-1 text-white" title="Reset Login" onclick="resetLoginCepat('${escapeHtml(s.username)}')">
+                  <i class="fas fa-rotate"></i>
+                </button>
+                <button type="button" class="btn btn-danger btn-sm py-0 px-2" title="Hapus Akun" onclick="hapusSiswa(${s.id}, '${escapeHtml(s.username)}')">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+      } catch {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger py-3">Gagal terhubung ke server.</td></tr>`;
+      }
     }
 
-    // 7. Download Template Excel Akun Siswa
+    function bukaModalSiswaById(id) {
+      const siswa = CACHE_SISWA.find(x => x.id === id);
+      if (siswa) bukaModalSiswa(siswa);
+    }
+
+    function bukaModalSiswa(siswa = null) {
+      if (!modalSiswaObj) {
+        modalSiswaObj = new bootstrap.Modal(document.getElementById("modalSiswa"));
+      }
+      document.getElementById("statusCrudSiswa").innerHTML = "";
+
+      if (siswa) {
+        document.getElementById("judulModalSiswa").textContent = "Edit Akun Siswa";
+        document.getElementById("crudSiswaId").value = siswa.id;
+        document.getElementById("crudUsername").value = siswa.username || "";
+        document.getElementById("crudPassword").value = "";
+        document.getElementById("crudPassword").required = false;
+        document.getElementById("hintPassword").textContent = "(kosongkan jika tidak diubah)";
+        document.getElementById("crudNama").value = siswa.nama_lengkap || "";
+        document.getElementById("crudKelas").value = siswa.kelas || "";
+      } else {
+        document.getElementById("judulModalSiswa").textContent = "Tambah Akun Siswa";
+        document.getElementById("crudSiswaId").value = "";
+        document.getElementById("crudUsername").value = "";
+        document.getElementById("crudPassword").value = "";
+        document.getElementById("crudPassword").required = true;
+        document.getElementById("hintPassword").textContent = "*";
+        document.getElementById("crudNama").value = "";
+        document.getElementById("crudKelas").value = "";
+      }
+      modalSiswaObj.show();
+    }
+
+    document.getElementById("formCrudSiswa").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("crudSiswaId").value;
+      const endpoint = id ? "/admin/akun-siswa/edit" : "/admin/akun-siswa/tambah";
+      const status = document.getElementById("statusCrudSiswa");
+      const btn = document.getElementById("btnSimpanCrud");
+
+      const payload = {
+        admin_password: ADMIN_PASS,
+        id: id ? Number(id) : undefined,
+        username: document.getElementById("crudUsername").value.trim(),
+        password: document.getElementById("crudPassword").value.trim(),
+        nama_lengkap: document.getElementById("crudNama").value.trim() || "-",
+        kelas: document.getElementById("crudKelas").value.trim() || "-"
+      };
+
+      btn.disabled = true;
+      status.innerHTML = alertBox("secondary", "Menyimpan...");
+      try {
+        const res = await fetch(`${API_BASE}${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.status === "sukses") {
+          modalSiswaObj.hide();
+          document.getElementById("statusKelolaSiswa").innerHTML = alertBox("success", data.pesan);
+          muatAkunSiswa();
+        } else {
+          status.innerHTML = alertBox("danger", data.pesan || "Gagal menyimpan data.");
+        }
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function resetLoginCepat(username) {
+      if (!confirm(`Reset status login untuk '${username}'?`)) return;
+      const status = document.getElementById("statusKelolaSiswa");
+      try {
+        const res = await fetch(`${API_BASE}/reset-siswa`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_password: ADMIN_PASS, username: username, password_baru: "" })
+        });
+        const data = await res.json();
+        status.innerHTML = alertBox(res.ok ? "success" : "danger", data.pesan);
+        if (res.ok) muatAkunSiswa();
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
+      }
+    }
+
+    async function hapusSiswa(id, username) {
+      if (!confirm(`Yakin ingin menghapus akun '${username}'? Tindakan ini tidak bisa dibatalkan.`)) return;
+      const status = document.getElementById("statusKelolaSiswa");
+      try {
+        const res = await fetch(`${API_BASE}/admin/akun-siswa/hapus`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ admin_password: ADMIN_PASS, id: id })
+        });
+        const data = await res.json();
+        status.innerHTML = alertBox(res.ok ? "success" : "danger", data.pesan);
+        if (res.ok) muatAkunSiswa();
+      } catch {
+        status.innerHTML = alertBox("danger", "Gagal terhubung ke server.");
+      }
+    }
+
+    // 7. Pratinjau & Download Rekap Nilai (Dengan Filter Tanggal)
+    async function muatRekapNilai() {
+      const tglMulai = document.getElementById("filterTglMulai").value;
+      const tglSelesai = document.getElementById("filterTglSelesai").value;
+      const kat = document.getElementById("filterKategoriNilai").value;
+      const tbody = document.getElementById("tabelRekapNilai");
+      const status = document.getElementById("statusRekapNilai");
+
+      const params = new URLSearchParams({ admin_password: ADMIN_PASS });
+      if (tglMulai) params.append("tgl_mulai", tglMulai);
+      if (tglSelesai) params.append("tgl_selesai", tglSelesai);
+      if (kat) params.append("kategori", kat);
+
+      tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-3">Memuat data nilai...</td></tr>`;
+      status.innerHTML = "";
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/rekap-nilai?${params.toString()}`);
+        const data = await res.json();
+        if (!res.ok) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-3">${escapeHtml(data.pesan)}</td></tr>`;
+          return;
+        }
+        if (data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-3">Tidak ada data nilai pada rentang tanggal ini.</td></tr>`;
+          return;
+        }
+
+        status.innerHTML = alertBox("info", `Menampilkan <strong>${data.length}</strong> data hasil ujian.`);
+        tbody.innerHTML = "";
+        data.forEach((r, i) => {
+          tbody.innerHTML += `
+            <tr>
+              <td class="text-center">${i + 1}</td>
+              <td>${escapeHtml(r.waktu)}</td>
+              <td class="fw-semibold">${escapeHtml(r.nama_siswa)}</td>
+              <td>${escapeHtml(r.username)}</td>
+              <td class="text-center"><span class="badge bg-light text-dark border">${escapeHtml(r.kategori)}</span></td>
+              <td class="text-center">${r.benar} / ${r.total_soal}</td>
+              <td class="text-center fw-bold text-primary">${r.skor}</td>
+            </tr>
+          `;
+        });
+      } catch {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-3">Gagal terhubung ke server.</td></tr>`;
+      }
+    }
+
+    function downloadNilai() {
+      const tglMulai = document.getElementById("filterTglMulai").value;
+      const tglSelesai = document.getElementById("filterTglSelesai").value;
+      const kat = document.getElementById("filterKategoriNilai").value;
+
+      const params = new URLSearchParams({ admin_password: ADMIN_PASS });
+      if (tglMulai) params.append("tgl_mulai", tglMulai);
+      if (tglSelesai) params.append("tgl_selesai", tglSelesai);
+      if (kat) params.append("kategori", kat);
+
+      window.location.href = `${API_BASE}/export-nilai?${params.toString()}`;
+    }
+
+    // 8. Download Template Excel
     function downloadTemplateSiswa() {
       const data = [
         ["username", "password", "nama_lengkap", "kelas"],
         ["budi01", "12345", "Budi Santoso", "SD Kelas 5"],
-        ["siti02", "67890", "Siti Aminah", "SD Kelas 5"]
+        ["siti02", "67890", "-", "SD Kelas 5"]
       ];
       const ws = XLSX.utils.aoa_to_sheet(data);
       const wb = XLSX.utils.book_new();
@@ -471,7 +810,6 @@
       XLSX.writeFile(wb, "template_akun_siswa.xlsx");
     }
 
-    // 8. Download Template Excel Bank Soal (9 Kolom: gambar & audio opsional)
     function downloadTemplateSoal() {
       const data = [
         ["kategori", "pertanyaan", "opsi_a", "opsi_b", "opsi_c", "opsi_d", "kunci", "gambar", "audio"],
@@ -488,18 +826,28 @@
     // 9. Kelola Bank Soal (Lihat, Edit, Hapus)
     async function muatOpsiKategori() {
       const sel = document.getElementById("pilihKategoriKelola");
+      const selFilterNilai = document.getElementById("filterKategoriNilai");
       const nilaiLama = sel.value;
+      const filterLama = selFilterNilai ? selFilterNilai.value : "";
       try {
         const res = await fetch(`${API_BASE}/kategori-soal`);
         const list = await res.json();
         sel.innerHTML = `<option value="">-- Pilih Kategori --</option>`;
+        if (selFilterNilai) selFilterNilai.innerHTML = `<option value="">Semua</option>`;
         list.forEach(k => {
           const opt = document.createElement("option");
           opt.value = k;
           opt.textContent = k;
           sel.appendChild(opt);
+          if (selFilterNilai) {
+            const opt2 = document.createElement("option");
+            opt2.value = k;
+            opt2.textContent = k;
+            selFilterNilai.appendChild(opt2);
+          }
         });
         if (list.includes(nilaiLama)) sel.value = nilaiLama;
+        if (selFilterNilai && list.includes(filterLama)) selFilterNilai.value = filterLama;
       } catch {}
     }
 
