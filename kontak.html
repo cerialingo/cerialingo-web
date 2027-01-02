@@ -282,7 +282,7 @@
     window.open(waLink, "_blank");
   });
 
-  // Kirim Formulir ke Database Python + Notifikasi Email + Download PDF + WhatsApp
+  // Kirim Formulir ke Database Python + Notifikasi Email (Web3Forms) + Download PDF + WhatsApp
   document.getElementById("formPendaftaran").addEventListener("submit", async function(e) {
     e.preventDefault();
 
@@ -347,21 +347,18 @@
       console.error("Gagal simpan ke database:", error);
     }
 
-    // 2. Kirim Pemberitahuan via Email ke Unit Lain (FormSubmit)
-    const emailTujuan = "sitimukaromah741@gmail.com";
+    // 2. Kirim Pemberitahuan via Email (Web3Forms)
     try {
-      await fetch(`https://formsubmit.co/ajax/${emailTujuan}`, {
+      await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
         body: JSON.stringify({
-          _subject: `Pendaftaran Baru CeriaLingo: ${dataSiswa.nama}`,
-          _template: "table",
-          _captcha: "false",
-          // Aktifkan baris di bawah ini (hapus tanda //) jika ingin kirim CC ke email unit lain juga:
-          // _cc: "email_unit_lain@gmail.com",
+          access_key: "ec720a44-d58c-4e39-b473-84a8e798db5d",
+          subject: `Pendaftaran Baru CeriaLingo: ${dataSiswa.nama}`,
+          from_name: "Web CeriaLingo Academy",
           "Nama Lengkap": dataSiswa.nama,
           "Jenis Kelamin": dataSiswa.jenis_kelamin,
           "Nama Orang Tua / Wali": dataSiswa.nama_ortu,
