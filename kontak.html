@@ -282,7 +282,7 @@
     window.open(waLink, "_blank");
   });
 
-  // Kirim Formulir ke Database Python + Download PDF + WhatsApp (Dengan Validasi Ketat)
+  // Kirim Formulir ke Database Python + Notifikasi Email + Download PDF + WhatsApp
   document.getElementById("formPendaftaran").addEventListener("submit", async function(e) {
     e.preventDefault();
 
@@ -347,7 +347,35 @@
       console.error("Gagal simpan ke database:", error);
     }
 
-    // 2. Buat & Download Bukti Registrasi PDF
+    // 2. Kirim Pemberitahuan via Email ke Unit Lain (FormSubmit)
+    const emailTujuan = "sitimukaromah741@gmail.com";
+    try {
+      await fetch(`https://formsubmit.co/ajax/${emailTujuan}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: `Pendaftaran Baru CeriaLingo: ${dataSiswa.nama}`,
+          _template: "table",
+          _captcha: "false",
+          // Aktifkan baris di bawah ini (hapus tanda //) jika ingin kirim CC ke email unit lain juga:
+          // _cc: "email_unit_lain@gmail.com",
+          "Nama Lengkap": dataSiswa.nama,
+          "Jenis Kelamin": dataSiswa.jenis_kelamin,
+          "Nama Orang Tua / Wali": dataSiswa.nama_ortu,
+          "Alamat": dataSiswa.alamat,
+          "No. WA / Telepon": dataSiswa.telepon,
+          "Asal Sekolah": dataSiswa.asal_sekolah,
+          "Kelas": dataSiswa.kelas
+        })
+      });
+    } catch (error) {
+      console.error("Gagal kirim notifikasi email:", error);
+    }
+
+    // 3. Buat & Download Bukti Registrasi PDF
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
     const tglDaftar = new Date().toLocaleString("id-ID");
@@ -419,7 +447,7 @@
     const namaFile = `Bukti_Daftar_${dataSiswa.nama.replace(/\s+/g, "_")}.pdf`;
     doc.save(namaFile);
 
-    // 3. Siapkan & Buka WhatsApp
+    // 4. Siapkan & Buka WhatsApp
     const pesanWa = `Halo Kak, saya sudah mendaftar di CeriaLingo.%0A%0A` +
                     `Nama Lengkap: ${encodeURIComponent(dataSiswa.nama)}%0A` +
                     `Jenis Kelamin: ${encodeURIComponent(dataSiswa.jenis_kelamin)}%0A` +
